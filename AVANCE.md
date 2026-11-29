@@ -2,11 +2,11 @@
 
 ## Estado
 - Las tareas son las issues #1 a #11 de GitHub, en orden.
-- #1, el piso: PR #12 abierto, falta el merge.
-- Tarea en curso: #2, el link (rama `feat/link`, sale de `chore/piso`). Hecho y con
-  12 tests en verde; falta la aprobación del PR.
-- Próximo paso concreto: #3, conectar el repo a Cloudflare Pages (build
-  `npm run build`, salida `dist`) y ver el preview de un PR.
+- Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
+  Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
+- Tarea en curso: #3, el deploy (rama `chore/deploy`). Verificado; falta el PR.
+- Próximo paso concreto: #4, la grilla. Partir por el HTML, el CSS y el arranque,
+  y anotar el peso estimado de cada pieza antes de escribirla.
 
 ## Peso
 El medido de cada parte es la diferencia del total al agregarla (`npm run size`).
@@ -39,3 +39,5 @@ no cambia nada: terser ya los borra (mismo sha1 del minificado).
   y tareas como issues de GitHub.
 - 2026-11-29: #2, el link. `parse`, `compile` y `decompile` en `src/link.js`, con
   12 tests (vector a mano, peor caso, todos los largos cortados).
+- 2026-11-29: #3, el deploy. Cloudflare Pages conectado al repo; producción y
+  preview idénticos byte a byte a `dist/index.html`. Node fijado en 22.23.4.
