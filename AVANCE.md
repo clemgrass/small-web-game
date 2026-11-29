@@ -4,11 +4,11 @@
 - Las tareas son las issues #1 a #11 de GitHub, en orden.
 - Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
   Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
-- Hechas con merge: #1 a #6.
-- Tarea en curso: #7 (rama `feat/tutorial`, PR #18). Recorrido de 4 niveles y menú
-  nuevo, probado en el PC; falta que el autor lo pruebe en su teléfono y el merge.
-- Próximo paso concreto: #8, el avance. Guardar `done` en el navegador con el dibujo
-  como clave, y el botón de "guardar" que arma el link con `compile(g, true)`.
+- Hechas con merge: #1 a #7.
+- Tarea en curso: #8, el avance (rama `feat/avance`). Probado en el PC; falta que el
+  autor pruebe el botón ⇩ en su teléfono (compartir) y el PR.
+- Próximo paso concreto: #9, el editor. Diseñarlo antes de escribir: pintar, tamaño,
+  paleta, las dos formas del link y probar la melodía.
 
 ## Peso
 El medido de cada parte es la diferencia del total al agregarla (`npm run size`).
@@ -22,7 +22,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | Sonido: nota, síntesis y error (#5) | 600 | 350 | 689 | 395 |
 | Caja de música con barra (#6): bandas, formas, dinámica | ~~300~~ 360 | ~~180~~ 230 | 803 | 412 |
 | Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 813 | 439 |
-| Avance: navegador y link de guardar | 300 | 180 | | |
+| Avance: navegador y link de guardar (#8), con `compile()` | ~~300~~ 520 | ~~180~~ 320 | 785 | 348 |
 | Editor | 1.800 | 900 | | |
 | Niveles: tutorial y avatar compilado | 750 | 600 | | |
 | **Total** | **~8.150** | **~4.550** | | |
@@ -140,6 +140,17 @@ cuando no caben (16 colores en un teléfono). Verificado en una barra de 360 px:
 color 1 parte en el borde y se desliza hasta el 16. +66 / +26.
 
 Total medido: 6.032 B sin comprimir, 3.426 B zip.
+
+#8, el avance: cada acierto se guarda en `localStorage`, con el dibujo compilado como
+clave (el mismo para la forma legible, la compilada y el link de guardar). Al abrir un
+link sin avance se recupera lo guardado; si el link trae avance, manda el link. El
+botón ⇩ (U+21E9, mismo bloque que ↺) pone el link de guardar en la barra de
+direcciones sin recargar y lo comparte (teléfono) o lo copia (PC), con ✓. El nivel del
+recorrido ahora se reconoce por el dibujo, no por el link. `save.js` con 5 tests. La
+revisión del build atrapó un `g` repetido entre `main.js` y `grid.js`. +785 / +348,
+contra ~520 / 320 estimados: `compile()` y el compartir pesaron más de lo calculado.
+
+Total medido: 6.817 B sin comprimir, 3.774 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
