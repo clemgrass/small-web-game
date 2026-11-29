@@ -22,7 +22,7 @@ Al autor le entretiene que sea extremadamente liviano: es jugar la js13kGames si
 - **El color elegido no resalta sus celdas.** Encontrarlas con la vista es la única dificultad del juego.
 - **Celda correcta:** suena la nota de ese color, el número desaparece y la celda queda bloqueada.
 - **Celda equivocada:** suena mal, el color queda pintado encima pero el número sigue visible, y se puede volver a pintar las veces que haga falta. El número visible es la pista de que la celda no está lista.
-- Al completar el dibujo, **suena la caja de música**: el dibujo se recorre columna por columna de izquierda a derecha y las celdas pintadas de cada columna suenan juntas, cada una con su nota. El mismo dibujo toca siempre la misma melodía, así que quien dibuja en el editor también compone.
+- Al completar el dibujo, **suena la caja de música**: el dibujo se lee como un texto, en bandas de 5 filas (un pentagrama), de la banda de arriba a la de abajo y cada una de izquierda a derecha. Las celdas de cada columna de la banda suenan juntas, cada una con su nota. Como en el cilindro de una caja de música, donde solo suenan las púas, **el color más usado es el fondo y calla**. Un dibujo más grande da una melodía más larga, y su forma decide las notas. El mismo dibujo toca siempre la misma melodía, así que quien dibuja en el editor también compone. *(Las bandas y el tamaño como largo de la recompensa los propuso el autor tras oír un 64×64, donde por columnas todos los dibujos sonaban igual; el fondo callado lo propuso Claude.)*
 - **El zoom es obligatorio**, porque sin resaltado los números tienen que leerse bien en una pantalla chica.
 
 ## El sonido
@@ -34,7 +34,7 @@ Al autor le entretiene que sea extremadamente liviano: es jugar la js13kGames si
   - **Fila:** la altura dentro del acorde de esa columna, de grave abajo a agudo arriba, dando la vuelta para no salirse del rango audible.
   - **Color:** el timbre, con los cuatro tipos de onda que Web Audio trae gratis (seno, cuadrada, triangular y diente de sierra), más la octava.
   - Las notas salen siempre de una escala pentatónica, para que ninguna combinación desafine.
-- Una columna puede tener hasta 64 celdas sonando a la vez. Quien construye limita cuántas notas suenan juntas para que no se vuelva ruido.
+- Una columna puede tener hasta 64 celdas sonando a la vez. Quien construye limita cuántas notas suenan juntas para que no se vuelva ruido. *(Resuelto con las bandas de 5 filas: nunca más de 5 voces.)*
 - El sonido de error sale de la escala a propósito, por ejemplo medio tono fuera o desafinado, para que "suena mal" sea una regla clara.
 
 ## Los niveles y el recorrido

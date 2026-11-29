@@ -22,17 +22,30 @@ export const note = (color, up, col) => {
   return [60 + 12 * (step / 5 | 0) + PENTA[step % 5], color % 4]
 }
 
-// The notes of one column in the music box, bottom to top. Cells that land on the
-// same pitch sound once, with the wave of the lowest one. Rows wrap every five, so a
-// column never has more than five voices.
-export const chord = (g, col) => {
-  const seen = {}
-  const out = []
-  for (let up = 0; up < g.h; up++) {
-    const n = note(g.cells[(g.h - 1 - up) * g.w + col], up, col)
-    if (!seen[n[0]]) seen[n[0]] = out.push(n) // push returns the new length, never 0
+// The music box score. Like a music box cylinder, where only the pins sound, the most
+// used color is the background and stays silent; every other cell is a pin.
+// The drawing is read like text, in bands of five rows: one staff (five lines, five
+// notes, since rows wrap every five). Bands count from the bottom, like the notes, so a
+// short band, if any, is the top one. Bands go top to bottom, each left to right, and a
+// band with no pins is skipped. Returns the steps as [column, band, notes bottom to top].
+export const score = g => {
+  const count = Array(16).fill(0)
+  g.cells.map(c => count[c]++)
+  const bg = count.indexOf(Math.max(...count)) // a tie keeps the lower color
+  const steps = []
+  for (let band = (g.h - 1) / 5 | 0; band >= 0; band--) {
+    const row = []
+    for (let col = 0; col < g.w; col++) {
+      const notes = []
+      for (let up = band * 5; up < Math.min(band * 5 + 5, g.h); up++) {
+        const c = g.cells[(g.h - 1 - up) * g.w + col]
+        if (c != bg) notes.push(note(c, up, col))
+      }
+      row.push([col, band, notes])
+    }
+    if (row.some(s => s[2][0])) steps.push(...row)
   }
-  return out
+  return steps
 }
 
 // Wrong paint: a semitone above the right note. Every pentatonic note plus one

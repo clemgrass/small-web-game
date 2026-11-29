@@ -6,13 +6,13 @@
 // zoom and pan. The wheel pans and Ctrl + wheel zooms (a trackpad pinch arrives as
 // Ctrl + wheel too).
 import { paint, complete } from './rules.js'
-import { note, wrong, chord } from './note.js'
+import { note, wrong, score } from './note.js'
 import { play, buzz } from './sound.js'
 
 const ctx = c.getContext('2d')
 const BAR = 44 // palette bar height in CSS px, as in #p b of index.html
 const SLOP = 8 // px a pointer may wander and still count as a tap
-const BEAT = .25 // seconds per column in the music box: chords change every half second
+const BEAT = .2 // seconds per step of the music box
 
 let g // the game on screen, or null when the link is broken
 let color = 0 // selected palette index
@@ -24,7 +24,7 @@ let H
 let R // device pixels per CSS px
 let queued // a frame is already requested
 let start = 0 // a lone pointer that may still be a tap: where it went down
-let beat = -1 // the column the music box is playing, or -1
+let beat = 0 // the music box step that is playing, [column, band, notes], or 0
 const pts = new Map() // active pointers: id → [x, y]
 
 // Local names, so the minifier can shorten them (it cannot shorten Math.x).
@@ -91,26 +91,29 @@ const draw = () => {
       }
     }
   })
-  // The music box's bar lights the column that is sounding.
-  if (beat >= 0) {
+  // The music box's bar lights the column of the band that is sounding: five cells
+  // tall, or fewer in a short top band.
+  if (beat) {
+    const top = max(g.h - 5 - beat[1] * 5, 0)
     ctx.fillStyle = 'rgba(255,255,255,.4)' // not #fff6: 4-digit hex needs Chrome 62
-    ctx.fillRect(x + beat * s, y, s, g.h * s)
+    ctx.fillRect(x + beat[0] * s, y + top * s, s, (g.h - beat[1] * 5 - top) * s)
   }
 }
 
-// The music box: the finished drawing plays column by column, left to right, after a
-// short breath. Sound is scheduled ahead on the audio clock; the bar follows by timer.
-// Each voice gets 1/√n of the volume, so a five-note chord is about as loud as one note.
+// The music box: after a short breath, the finished drawing plays its score (note.js).
+// Sound is scheduled ahead on the audio clock; the bar follows by timer. Each voice
+// gets 1/√n of the volume, so a five-note chord is about as loud as one note.
 const box = () => {
-  for (let col = 0; col <= g.w; col++) {
-    const notes = col < g.w ? chord(g, col) : []
-    const at = BEAT * (col + 2)
-    notes.map(([m, w]) => play(m, w, at, 1 / Math.sqrt(notes.length)))
+  const steps = score(g)
+  steps.push(0) // a last step that turns the bar off
+  steps.map((step, i) => {
+    const at = BEAT * (i + 2)
+    if (step) step[2].map(([m, w]) => play(m, w, at, 1 / Math.sqrt(step[2].length)))
     setTimeout(() => {
-      beat = col < g.w ? col : -1
+      beat = step
       redraw()
     }, at * 1000)
-  }
+  })
 }
 
 // Zooms by f around the screen point (px, py), then keeps the grid over the screen center.

@@ -19,7 +19,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | ↳ `parse`, lo único del link que usa el juego hasta #8 | | | 791 | ~500 |
 | Grilla con HTML, CSS y arranque (#4) | ~~2.300~~ 2.560 | ~~1.200~~ 1.460 | ~2.735 | ~1.445 |
 | Sonido: nota, síntesis y error (#5) | 600 | 350 | 689 | 395 |
-| Caja de música con barra (#6) | ~~300~~ 360 | ~~180~~ 230 | 404 | 216 |
+| Caja de música con barra (#6), por bandas | ~~300~~ 360 | ~~180~~ 230 | 638 | 305 |
 | Menú, tutorial, desbloqueo e íconos | 900 | 450 | | |
 | Avance: navegador y link de guardar | 300 | 180 | | |
 | Editor | 1.800 | 900 | | |
@@ -75,6 +75,17 @@ un semitono en 0,4 s. +116 / +38, más de los ~70 calculados, por el nombre
 `exponentialRampToValueAtTime`.
 
 Total medido con #6 y el error nuevo: 4.832 B sin comprimir, 2.793 B zip.
+
+Rediseño de la caja tras oír un 64×64: por columnas, cada columna alta tenía las 5
+alturas, así que todos los dibujos grandes sonaban igual (5 combinaciones en 64
+columnas). El autor propuso leer por bandas; Claude, que el fondo calle. Ahora:
+bandas de 5 filas (un pentagrama), de arriba abajo; el color más usado calla; las
+bandas vacías se saltan; tempo 0,2 s. El 64×64 de prueba pasó a 69 combinaciones en
+2 min 46 s. `chord()` se reemplazó por `score()`, con 5 tests. El build ahora compila
+el código unido para atrapar nombres de primer nivel repetidos entre archivos.
+Costó +234 / +89, más de los +80 a 100 estimados.
+
+Total medido: 5.066 B sin comprimir, 2.882 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público

@@ -1,6 +1,7 @@
 // Builds dist/index.html: joins the src modules in ORDER, strips import/export,
 // minifies with terser and inlines the result into src/index.html.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { Script } from 'node:vm'
 import { minify } from 'terser'
 
 // A file must come after every file it uses while loading.
@@ -9,6 +10,10 @@ const ORDER = ['link', 'rules', 'note', 'sound', 'grid', 'main']
 const js = ORDER.map(name => readFileSync(`src/${name}.js`, 'utf8')
   .replace(/^import\b[\s\S]*?from\s*['"][^'"]+['"];?/gm, '')
   .replace(/^export /gm, '')).join('\n')
+
+// Compiling the joined files catches a top-level name declared in two of them,
+// which the tests cannot see: they load each module on its own.
+new Script(js)
 
 const { code } = await minify(js, {
   module: true,
