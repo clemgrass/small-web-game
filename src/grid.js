@@ -5,13 +5,14 @@
 // the cell under it. A drag pans, with a finger or the mouse. Two fingers pinch to
 // zoom and pan. The wheel pans and Ctrl + wheel zooms (a trackpad pinch arrives as
 // Ctrl + wheel too).
-import { paint } from './rules.js'
-import { note, wrong } from './note.js'
+import { paint, complete } from './rules.js'
+import { note, wrong, chord } from './note.js'
 import { play } from './sound.js'
 
 const ctx = c.getContext('2d')
 const BAR = 44 // palette bar height in CSS px, as in #p b of index.html
 const SLOP = 8 // px a pointer may wander and still count as a tap
+const BEAT = .25 // seconds per column in the music box: chords change every half second
 
 let g // the game on screen, or null when the link is broken
 let color = 0 // selected palette index
@@ -23,6 +24,7 @@ let H
 let R // device pixels per CSS px
 let queued // a frame is already requested
 let start = 0 // a lone pointer that may still be a tap: where it went down
+let beat = -1 // the column the music box is playing, or -1
 const pts = new Map() // active pointers: id → [x, y]
 
 // Local names, so the minifier can shorten them (it cannot shorten Math.x).
@@ -89,6 +91,26 @@ const draw = () => {
       }
     }
   })
+  // The music box's bar lights the column that is sounding.
+  if (beat >= 0) {
+    ctx.fillStyle = 'rgba(255,255,255,.4)' // not #fff6: 4-digit hex needs Chrome 62
+    ctx.fillRect(x + beat * s, y, s, g.h * s)
+  }
+}
+
+// The music box: the finished drawing plays column by column, left to right, after a
+// short breath. Sound is scheduled ahead on the audio clock; the bar follows by timer.
+// Each voice gets 1/√n of the volume, so a five-note chord is about as loud as one note.
+const box = () => {
+  for (let col = 0; col <= g.w; col++) {
+    const notes = col < g.w ? chord(g, col) : []
+    const at = BEAT * (col + 2)
+    notes.map(([m, w]) => play(m, w, at, 1 / Math.sqrt(notes.length)))
+    setTimeout(() => {
+      beat = col < g.w ? col : -1
+      redraw()
+    }, at * 1000)
+  }
 }
 
 // Zooms by f around the screen point (px, py), then keeps the grid over the screen center.
@@ -152,6 +174,7 @@ c.onpointerup = c.onpointercancel = e => {
     const up = g.h - 1 - (i / g.w | 0)
     const col = i % g.w
     play(...(r ? note : wrong)(color, up, col))
+    if (r && complete(g)) box()
     redraw()
   }
   start = 0

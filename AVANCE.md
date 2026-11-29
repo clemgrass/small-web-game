@@ -4,10 +4,10 @@
 - Las tareas son las issues #1 a #11 de GitHub, en orden.
 - Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
   Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
-- Tarea en curso: #5, el sonido (rama `feat/sonido`). Probado en el PC (frecuencias
-  exactas); falta que el autor lo escuche en su teléfono, y el PR.
-- Próximo paso concreto: #6, la caja de música. Recorrer las columnas con `play(m, w, t)`
-  y decidir cuántas voces suenan juntas por columna.
+- Tarea en curso: #6, la caja de música (rama `feat/caja`). Probada en el PC (notas y
+  barra a tiempo); falta que el autor la escuche en su teléfono, y el PR.
+- Próximo paso concreto: #7, el tutorial, el menú y el desbloqueo del editor.
+  Diseñar el tutorial de 3×3 o 4×4 y el menú que aparece al terminar.
 
 ## Peso
 El medido de cada parte es la diferencia del total al agregarla (`npm run size`).
@@ -19,7 +19,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | ↳ `parse`, lo único del link que usa el juego hasta #8 | | | 791 | ~500 |
 | Grilla con HTML, CSS y arranque (#4) | ~~2.300~~ 2.560 | ~~1.200~~ 1.460 | ~2.735 | ~1.445 |
 | Sonido: nota, síntesis y error (#5) | 600 | 350 | 689 | 395 |
-| Caja de música | 300 | 180 | | |
+| Caja de música con barra (#6) | ~~300~~ 360 | ~~180~~ 230 | 404 | 216 |
 | Menú, tutorial, desbloqueo e íconos | 900 | 450 | | |
 | Avance: navegador y link de guardar | 300 | 180 | | |
 | Editor | 1.800 | 900 | | |
@@ -61,6 +61,14 @@ triangular.
 
 Total medido con #5: 4.312 B sin comprimir, 2.539 B zip.
 
+#6, la caja de música: al completar el dibujo, tras medio segundo, suena columna por
+columna cada 0,25 s (los acordes cambian cada medio segundo). Las celdas de una columna
+que caen en la misma altura suenan una vez, con la onda de la más baja: máximo 5 voces,
+cada una a 1/√n del volumen. El autor eligió la barra que ilumina la columna que suena
+(~100 B). Quedó +44 sin comprimir y −14 zip sobre lo estimado con barra.
+
+Total medido con #6: 4.716 B sin comprimir, 2.755 B zip.
+
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
   y tareas como issues de GitHub.
@@ -73,3 +81,5 @@ Total medido con #5: 4.312 B sin comprimir, 2.539 B zip.
   link roto. Regla de pintar con 6 tests. CONCEPTO.md anota el cambio del autor.
 - 2026-11-29: #5, el sonido. `note()` con 6 tests (rango, pentatónica, ondas, filas,
   progresión, error), sintetizador con afinación justa, error un semitono arriba.
+- 2026-11-29: #6, la caja de música. `chord()` con 3 tests, programada en el reloj de
+  audio, con la barra que recorre el dibujo.

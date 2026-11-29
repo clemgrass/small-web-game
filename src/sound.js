@@ -15,8 +15,8 @@ const hz = m => {
 
 let A // the audio context, made on the first tap: browsers only start audio after a gesture
 
-// Plays MIDI note m with wave w, t seconds from now, as a short pluck.
-export const play = (m, w, t = 0) => {
+// Plays MIDI note m with wave w, t seconds from now, as a short pluck, at volume vol.
+export const play = (m, w, t = 0, vol = 1) => {
   A = A || new (window.AudioContext || webkitAudioContext)() // webkit: iOS 13
   const o = A.createOscillator()
   const v = A.createGain()
@@ -24,7 +24,7 @@ export const play = (m, w, t = 0) => {
   o.type = WAVES[w]
   o.frequency.value = hz(m)
   // Square and sawtooth sound louder than sine and triangle, so they get less gain.
-  v.gain.setValueAtTime(w & 1 ? .1 : .3, at)
+  v.gain.setValueAtTime((w & 1 ? .1 : .3) * vol, at)
   v.gain.exponentialRampToValueAtTime(.001, at + .6)
   o.connect(v)
   v.connect(A.destination)

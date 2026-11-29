@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { note, wrong, PENTA } from '../src/note.js'
+import { note, wrong, chord, PENTA } from '../src/note.js'
 
 // Every cell of the largest drawing: 16 colors × 64 rows × 64 columns.
 const every = f => {
@@ -57,4 +57,35 @@ test('a wrong paint sounds out of the scale, a semitone above the right note', (
     assert.equal(w, note(color, up, col)[1])
     assert.ok(!PENTA.includes(m % 12))
   })
+})
+
+// A tall drawing: 3 columns × 64 rows, every color used, read like the game does
+// (cells row by row from the top, so the bottom row is the last one).
+const tall = () => ({ w: 3, h: 64, cells: Array.from({ length: 192 }, (_, i) => i * 7 % 16) })
+const column = (g, col) =>
+  Array.from({ length: g.h }, (_, up) => note(g.cells[(g.h - 1 - up) * g.w + col], up, col))
+
+test('chord: a column sounds each of its pitches once, five at most', () => {
+  const g = tall()
+  for (let col = 0; col < g.w; col++) {
+    const pitches = chord(g, col).map(n => n[0])
+    assert.ok(pitches.length <= 5, `column ${col}: ${pitches.length} voices`)
+    assert.equal(new Set(pitches).size, pitches.length, `column ${col} repeats a pitch`)
+    assert.deepEqual([...new Set(column(g, col).map(n => n[0]))].sort(), [...pitches].sort())
+  }
+})
+
+test('chord: goes bottom to top, and a shared pitch keeps the lowest cell\'s wave', () => {
+  const g = tall()
+  for (let col = 0; col < g.w; col++) {
+    const all = column(g, col)
+    for (const [m, w] of chord(g, col)) assert.deepEqual([m, w], all.find(n => n[0] == m))
+    assert.deepEqual(chord(g, col)[0], all[0])
+  }
+})
+
+test('chord: a one-row drawing plays one note per column', () => {
+  const g = { w: 2, h: 1, cells: [3, 5] }
+  assert.deepEqual(chord(g, 0), [note(3, 0, 0)])
+  assert.deepEqual(chord(g, 1), [note(5, 0, 1)])
 })
