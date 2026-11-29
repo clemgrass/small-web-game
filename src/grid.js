@@ -5,13 +5,14 @@
 // the cell under it. A drag pans, with a finger or the mouse. Two fingers pinch to
 // zoom and pan. The wheel pans and Ctrl + wheel zooms (a trackpad pinch arrives as
 // Ctrl + wheel too).
-import { paint } from './rules.js'
-import { note, wrong } from './note.js'
-import { play } from './sound.js'
+import { paint, complete } from './rules.js'
+import { note, wrong, score, lum } from './note.js'
+import { play, buzz } from './sound.js'
 
 const ctx = c.getContext('2d')
 const BAR = 44 // palette bar height in CSS px, as in #p b of index.html
 const SLOP = 8 // px a pointer may wander and still count as a tap
+const BEAT = .2 // seconds per step of the music box
 
 let g // the game on screen, or null when the link is broken
 let color = 0 // selected palette index
@@ -23,6 +24,7 @@ let H
 let R // device pixels per CSS px
 let queued // a frame is already requested
 let start = 0 // a lone pointer that may still be a tap: where it went down
+let beat = 0 // the music box step that is playing, [column, band, notes], or 0
 const pts = new Map() // active pointers: id → [x, y]
 
 // Local names, so the minifier can shorten them (it cannot shorten Math.x).
@@ -31,10 +33,7 @@ const xy = e => [e.clientX, e.clientY]
 const clamp = (v, lo, hi) => min(max(v, lo), hi)
 
 // Black or white, whichever reads better over a 3-digit hex color.
-export const ink = h => {
-  const n = parseInt(h, 16)
-  return (n >> 8) * 3 + (n >> 4 & 15) * 6 + (n & 15) > 75 ? '#000' : '#fff'
-}
+export const ink = h => lum(h) > .5 ? '#000' : '#fff'
 
 export const pick = i => color = i
 
@@ -89,6 +88,33 @@ const draw = () => {
       }
     }
   })
+  // The music box's bar lights the column of the band that is sounding: five cells
+  // tall, or fewer in a short top band.
+  // It shifts every color under it ('difference'), so it shows on white and on black.
+  if (beat) {
+    const top = max(g.h - 5 - beat[1] * 5, 0)
+    ctx.save()
+    ctx.globalCompositeOperation = 'difference'
+    ctx.fillStyle = '#666'
+    ctx.fillRect(x + beat[0] * s, y + top * s, s, (g.h - beat[1] * 5 - top) * s)
+    ctx.restore()
+  }
+}
+
+// The music box: after a short breath, the finished drawing plays its score (note.js).
+// Each step makes its notes when its turn comes, together with the bar. Making them
+// all at once froze the page for half a second and left Chrome silent on a 64×64
+// (3,624 notes). A note rings as long as its shape runs, from 0.6 s up to 2 s. Each
+// row of a band is one voice, so at most five ring together: each gets 0.6 of its
+// loudness, so five dark notes stay under clipping.
+const box = () => {
+  const steps = score(g)
+  steps.push(0) // a last step that turns the bar off
+  steps.map((step, i) => setTimeout(() => {
+    if (step) step[2].map(([m, w, run, loud]) => play(m, w, 0, loud * .6, max(.6, min(run * BEAT, 2))))
+    beat = step
+    redraw()
+  }, BEAT * (i + 2) * 1000))
 }
 
 // Zooms by f around the screen point (px, py), then keeps the grid over the screen center.
@@ -151,7 +177,9 @@ c.onpointerup = c.onpointercancel = e => {
   if (r >= 0) {
     const up = g.h - 1 - (i / g.w | 0)
     const col = i % g.w
-    play(...(r ? note : wrong)(color, up, col))
+    if (r) play(...note(color, up, col))
+    else buzz(wrong(color, up, col)[0])
+    if (r && complete(g)) box()
     redraw()
   }
   start = 0
