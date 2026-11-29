@@ -101,19 +101,18 @@ const draw = () => {
 }
 
 // The music box: after a short breath, the finished drawing plays its score (note.js).
-// Sound is scheduled ahead on the audio clock; the bar follows by timer. Each voice
-// gets 1/√n of the volume, so a five-note chord is about as loud as one note.
+// Each step makes its notes when its turn comes, together with the bar. Making them
+// all at once froze the page for half a second and left Chrome silent on a 64×64
+// (3,624 notes). Each voice gets 1/√n of the volume, so a five-note chord is about as
+// loud as one note.
 const box = () => {
   const steps = score(g)
   steps.push(0) // a last step that turns the bar off
-  steps.map((step, i) => {
-    const at = BEAT * (i + 2)
-    if (step) step[2].map(([m, w]) => play(m, w, at, 1 / Math.sqrt(step[2].length)))
-    setTimeout(() => {
-      beat = step
-      redraw()
-    }, at * 1000)
-  })
+  steps.map((step, i) => setTimeout(() => {
+    if (step) step[2].map(([m, w]) => play(m, w, 0, 1 / Math.sqrt(step[2].length)))
+    beat = step
+    redraw()
+  }, BEAT * (i + 2) * 1000))
 }
 
 // Zooms by f around the screen point (px, py), then keeps the grid over the screen center.

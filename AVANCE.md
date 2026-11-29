@@ -87,6 +87,15 @@ Costó +234 / +89, más de los +80 a 100 estimados.
 
 Total medido: 5.066 B sin comprimir, 2.882 B zip.
 
+Bug encontrado al escuchar el 64×64: silencio total, ni siquiera la nota del toque.
+Causa, verificada grabando la salida de audio del sistema: `box()` creaba las 3.624
+notas de una vez, bloqueaba la página 502 ms y dejaba mudo a Chrome. El corazón (33
+notas) sonaba bien. Arreglo: cada paso crea sus notas cuando le toca, en el mismo
+temporizador de la barra. Ahora el toque bloquea 13 ms y la grabación tiene sonido
+en 74 de 80 tramos de 0,25 s. −12 B.
+
+Total medido: 5.054 B sin comprimir, 2.880 B zip.
+
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
   y tareas como issues de GitHub.
