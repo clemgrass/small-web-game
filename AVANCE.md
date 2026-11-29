@@ -21,7 +21,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | Grilla con HTML, CSS y arranque (#4) | ~~2.300~~ 2.560 | ~~1.200~~ 1.460 | ~2.735 | ~1.445 |
 | Sonido: nota, síntesis y error (#5) | 600 | 350 | 689 | 395 |
 | Caja de música con barra (#6): bandas, formas, dinámica | ~~300~~ 360 | ~~180~~ 230 | 803 | 412 |
-| Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 747 | 413 |
+| Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 813 | 439 |
 | Avance: navegador y link de guardar | 300 | 180 | | |
 | Editor | 1.800 | 900 | | |
 | Niveles: tutorial y avatar compilado | 750 | 600 | | |
@@ -133,6 +133,13 @@ nada es seleccionable (también evita el menú de copiar en un toque largo), el 
 es una mano y el botón se aclara con `brightness`. +91 / +42.
 
 Total medido: 5.966 B sin comprimir, 3.400 B zip.
+
+Pedido del autor: la barra (paleta y menú) va centrada. Con márgenes `auto` en el
+primer y último botón, no con `justify-content:center`, que corta los primeros colores
+cuando no caben (16 colores en un teléfono). Verificado en una barra de 360 px: el
+color 1 parte en el borde y se desliza hasta el 16. +66 / +26.
+
+Total medido: 6.032 B sin comprimir, 3.426 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
