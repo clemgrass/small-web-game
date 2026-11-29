@@ -4,10 +4,11 @@
 - Las tareas son las issues #1 a #11 de GitHub, en orden.
 - Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
   Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
-- Tarea en curso: #6, la caja de música (rama `feat/caja`). Probada en el PC (notas y
-  barra a tiempo); falta que el autor la escuche en su teléfono, y el PR.
-- Próximo paso concreto: #7, el tutorial, el menú y el desbloqueo del editor.
-  Diseñar el tutorial de 3×3 o 4×4 y el menú que aparece al terminar.
+- Hechas con merge: #1 a #6.
+- Tarea en curso: #7 (rama `feat/tutorial`, PR #18). Recorrido de 4 niveles y menú
+  nuevo, probado en el PC; falta que el autor lo pruebe en su teléfono y el merge.
+- Próximo paso concreto: #8, el avance. Guardar `done` en el navegador con el dibujo
+  como clave, y el botón de "guardar" que arma el link con `compile(g, true)`.
 
 ## Peso
 El medido de cada parte es la diferencia del total al agregarla (`npm run size`).
@@ -20,7 +21,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | Grilla con HTML, CSS y arranque (#4) | ~~2.300~~ 2.560 | ~~1.200~~ 1.460 | ~2.735 | ~1.445 |
 | Sonido: nota, síntesis y error (#5) | 600 | 350 | 689 | 395 |
 | Caja de música con barra (#6): bandas, formas, dinámica | ~~300~~ 360 | ~~180~~ 230 | 803 | 412 |
-| Menú, tutorial, desbloqueo e íconos | 900 | 450 | | |
+| Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 813 | 439 |
 | Avance: navegador y link de guardar | 300 | 180 | | |
 | Editor | 1.800 | 900 | | |
 | Niveles: tutorial y avatar compilado | 750 | 600 | | |
@@ -107,6 +108,38 @@ La barra ahora usa 'difference': antes era invisible sobre fondo blanco.
 +165 / +107 en total.
 
 Total medido: 5.219 B sin comprimir, 2.987 B zip.
+
+#7: sin `#` se juega el tutorial (por defecto, una nota ♪ de 4×4 en blanco y negro;
+el autor elige entre tres opciones). Al terminar cualquier dibujo, la barra de la
+paleta pasa a ser el menú: ↺ tutorial, ▶ avatar (el corazón, provisional hasta #10),
+♪ repetir la caja. Terminar desbloquea el editor en `localStorage.u`, a prueba de modo
+privado. La caja se calla al cambiar de dibujo o al repetir. Bug encontrado: los
+íconos salían como `â†º` en un servidor sin `charset`; el build ahora escapa todo lo
+que no es ASCII (`ascii_only`), +12 / −17.
+
+Total medido: 5.551 B sin comprimir, 3.189 B zip.
+
+Pedido del autor en #7: el menú no se entendía y el tutorial podía ser un recorrido.
+Ahora: nota ♪ → subida → casa → corazón (avatar provisional). El menú tiene ♪ y un
+botón principal ancho, verde y pulsando: ▶ siguiente, o ↺ al final. El editor se
+desbloquea al terminar el recorrido o un dibujo de afuera. Bug encontrado al probar:
+un link externo no desbloqueaba, porque `indexOf` daba −1 y el "siguiente" era el
+nivel 0. +324 / +169, contra ~165 estimados: el CSS de los botones pesó ~170 B, no 60.
+
+Total medido: 5.875 B sin comprimir, 3.358 B zip.
+
+Pedido del autor: al pasar el mouse, los botones parecían texto para copiar. Ahora
+nada es seleccionable (también evita el menú de copiar en un toque largo), el cursor
+es una mano y el botón se aclara con `brightness`. +91 / +42.
+
+Total medido: 5.966 B sin comprimir, 3.400 B zip.
+
+Pedido del autor: la barra (paleta y menú) va centrada. Con márgenes `auto` en el
+primer y último botón, no con `justify-content:center`, que corta los primeros colores
+cuando no caben (16 colores en un teléfono). Verificado en una barra de 360 px: el
+color 1 parte en el borde y se desliza hasta el 16. +66 / +26.
+
+Total medido: 6.032 B sin comprimir, 3.426 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público

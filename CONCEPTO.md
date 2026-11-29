@@ -39,11 +39,13 @@ Al autor le entretiene que sea extremadamente liviano: es jugar la js13kGames si
 
 ## Los niveles y el recorrido
 
-- **No hay un sistema de niveles:** el juego solo sabe leer links. Los dos niveles incluidos son dos links guardados dentro del juego.
-  - **Tutorial:** un dibujo de 3×3 o 4×4, lo primero que ve quien entra sin un dibujo en el link.
-  - **Avatar del autor:** un 32×32. Se hace **con el editor** y es su primer caso de éxito. Hasta entonces el juego trae un dibujo provisional.
-- **El editor queda oculto hasta terminar un dibujo**, como recompensa. El navegador recuerda que ya se desbloqueó. Quien llega con el link de un dibujo lo juega directo, sin tutorial, y al terminarlo también desbloquea el editor. *(El autor pidió el desbloqueo con el tutorial; que cualquier dibujo terminado sirva lo propuso Claude, porque quien completa uno ya entendió el juego.)*
-- Al terminar cualquier dibujo aparece el menú: jugar el avatar o abrir el editor. Desde el menú se vuelve fácil al tutorial, al editor y al avatar.
+- **No hay un sistema de niveles:** el juego solo sabe leer links. Los niveles incluidos son links guardados dentro del juego, en un **recorrido corto** que enseña de a poco: *(el recorrido lo propuso el autor al probar el menú; el orden, Claude)*
+  1. **Nota ♪** (4×4, 2 colores): aprender a pintar. Es lo primero que ve quien entra sin un dibujo en el link.
+  2. **Subida** (4×4, 2 colores): oír que la forma es la melodía.
+  3. **Casa** (4×4, 5 colores): los colores y sus timbres.
+  4. **Avatar del autor:** un 32×32 que se hace **con el editor** y es su primer caso de éxito. Hasta entonces, un corazón de 8×8.
+- **El editor queda oculto hasta terminar el recorrido**, como recompensa. El navegador recuerda que ya se desbloqueó. Quien llega con el link de un dibujo lo juega directo, sin tutorial, y al terminarlo también desbloquea el editor, porque ya entendió el juego. *(El autor pidió el desbloqueo al terminar el recorrido; que un dibujo de afuera también sirva lo propuso Claude.)*
+- Al terminar un dibujo, la barra de la paleta pasa a ser el menú: ♪ para repetir la caja de música y un botón principal, más grande y pulsando: ▶ el nivel siguiente (en un dibujo de afuera, empezar el recorrido) o ↺ volver al inicio al final del recorrido.
 - La galería de más dibujos vive **fuera del juego**, como links en el README. Cada dibujo de la galería cuesta cero bytes del presupuesto.
 
 ## El link: dos formas, como ensamblador y binario

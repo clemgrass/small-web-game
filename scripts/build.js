@@ -19,7 +19,8 @@ const { code } = await minify(js, {
   module: true,
   ecma: 2015,
   compress: { passes: 3 },
-  format: { comments: false },
+  // ASCII only: the page declares no charset, so a non-ASCII byte could be misread.
+  format: { comments: false, ascii_only: true },
 })
 if (code.includes('</script')) throw new Error('minified code contains </script')
 
