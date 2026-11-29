@@ -19,7 +19,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | ↳ `parse`, lo único del link que usa el juego hasta #8 | | | 791 | ~500 |
 | Grilla con HTML, CSS y arranque (#4) | ~~2.300~~ 2.560 | ~~1.200~~ 1.460 | ~2.735 | ~1.445 |
 | Sonido: nota, síntesis y error (#5) | 600 | 350 | 689 | 395 |
-| Caja de música con barra (#6), por bandas | ~~300~~ 360 | ~~180~~ 230 | 638 | 305 |
+| Caja de música con barra (#6): bandas, formas, dinámica | ~~300~~ 360 | ~~180~~ 230 | 803 | 412 |
 | Menú, tutorial, desbloqueo e íconos | 900 | 450 | | |
 | Avance: navegador y link de guardar | 300 | 180 | | |
 | Editor | 1.800 | 900 | | |
@@ -95,6 +95,18 @@ temporizador de la barra. Ahora el toque bloquea 13 ms y la grabación tiene son
 en 74 de 80 tramos de 0,25 s. −12 B.
 
 Total medido: 5.054 B sin comprimir, 2.880 B zip.
+
+Prueba de composición: Amazing Grace (dominio público) dibujada con el diseño de quintas
+sonaba con 19 de 34 notas en otra octava. Un prototipo "piano roll" (fila = nota fija)
+la tocaba exacta, pero el autor prefirió las quintas. Después se probaron dos ideas de
+Claude y el autor las aprobó: cada forma es una nota (suena donde empieza su color y
+resuena lo que dura su racha, 0,6 a 2 s) y dinámica por luminosidad (negro 100 %,
+blanco 40 %). El corazón pasó de 32 golpes a 17 notas; el 64×64, de 3.623 a 1.380.
+`lum()` pasó a `note.js` y la grilla la reutiliza para el contraste de los números.
+La barra ahora usa 'difference': antes era invisible sobre fondo blanco.
++165 / +107 en total.
+
+Total medido: 5.219 B sin comprimir, 2.987 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público

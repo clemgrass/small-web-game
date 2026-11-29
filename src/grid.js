@@ -90,10 +90,14 @@ const draw = () => {
   })
   // The music box's bar lights the column of the band that is sounding: five cells
   // tall, or fewer in a short top band.
+  // It shifts every color under it ('difference'), so it shows on white and on black.
   if (beat) {
     const top = max(g.h - 5 - beat[1] * 5, 0)
-    ctx.fillStyle = 'rgba(255,255,255,.4)' // not #fff6: 4-digit hex needs Chrome 62
+    ctx.save()
+    ctx.globalCompositeOperation = 'difference'
+    ctx.fillStyle = '#666'
     ctx.fillRect(x + beat[0] * s, y + top * s, s, (g.h - beat[1] * 5 - top) * s)
+    ctx.restore()
   }
 }
 
