@@ -10,6 +10,7 @@ detente y explica sus beneficios, costos y desventajas.
   En español: CONCEPTO.md, AVANCE.md, este archivo, las issues y los PRs.
 - Las tareas son issues de GitHub y se hacen en orden, una a la vez. Cada una va
   en su rama y su PR, que la cierra con `Closes #N`.
+- Mientras desarrollas, muestras el código que vas escribiendo. Es chico y el autor lo quiere ver.
 - Al terminar una tarea, muestras la evidencia (el comando y su salida, y capturas
   del navegador) y esperas la aprobación. Aprobar el plan no aprueba el código.
 - Las dudas menores las decides tú y las cuentas. Las grandes las preguntas con una recomendación.
