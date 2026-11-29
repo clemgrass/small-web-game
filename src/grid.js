@@ -6,6 +6,8 @@
 // zoom and pan. The wheel pans and Ctrl + wheel zooms (a trackpad pinch arrives as
 // Ctrl + wheel too).
 import { paint } from './rules.js'
+import { note, wrong } from './note.js'
+import { play } from './sound.js'
 
 const ctx = c.getContext('2d')
 const BAR = 44 // palette bar height in CSS px, as in #p b of index.html
@@ -142,10 +144,14 @@ c.onpointermove = e => {
 
 c.onpointerup = c.onpointercancel = e => {
   pts.delete(e.pointerId)
-  // A pointer that went up without wandering was a tap: it paints its cell.
+  // A pointer that went up without wandering was a tap: it paints its cell and sounds.
+  // A done cell stays silent, so a note always means a new right cell.
   const i = start ? cellAt(...start) : -1
-  if (i >= 0) {
-    paint(g, i, color)
+  const r = i < 0 ? -1 : paint(g, i, color)
+  if (r >= 0) {
+    const up = g.h - 1 - (i / g.w | 0)
+    const col = i % g.w
+    play(...(r ? note : wrong)(color, up, col))
     redraw()
   }
   start = 0
