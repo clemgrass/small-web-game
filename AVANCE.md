@@ -4,8 +4,7 @@
 - Las tareas son las issues #1 a #11 de GitHub, en orden.
 - Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
   Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
-- Tarea en curso: #6, la caja de música (rama `feat/caja`). Probada en el PC (notas y
-  barra a tiempo); falta que el autor la escuche en su teléfono, y el PR.
+- Hechas con merge: #1 a #6.
 - Tarea en curso: #7 (rama `feat/tutorial`). Probado en el PC; falta que el autor
   elija el tutorial (A nota ♪, B casita, C subida) y lo pruebe en su teléfono.
 - Próximo paso concreto: #8, el avance. Guardar `done` en el navegador con el dibujo
