@@ -9,10 +9,10 @@ const every = f => {
       for (let col = 0; col < 64; col++) f(color, up, col)
 }
 
-test('every note is a whole MIDI number between C2 (36) and C7 (96)', () => {
+test('every note is a whole MIDI number between C4 (60) and C7 (96), clear on a phone', () => {
   every((color, up, col) => {
     const [m] = note(color, up, col)
-    assert.ok(Number.isInteger(m) && m >= 36 && m <= 96, `${color},${up},${col} → ${m}`)
+    assert.ok(Number.isInteger(m) && m >= 60 && m <= 96, `${color},${up},${col} → ${m}`)
   })
 })
 

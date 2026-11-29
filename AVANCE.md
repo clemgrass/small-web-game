@@ -18,7 +18,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | Link: lector, compilador, descompilador y validación | ~~800~~ 1.200 | ~~450~~ 700 | 1.222* | 711* |
 | ↳ `parse`, lo único del link que usa el juego hasta #8 | | | 791 | ~500 |
 | Grilla con HTML, CSS y arranque (#4) | ~~2.300~~ 2.560 | ~~1.200~~ 1.460 | ~2.735 | ~1.445 |
-| Sonido: nota, síntesis y error (#5) | 600 | 350 | 701 | 405 |
+| Sonido: nota, síntesis y error (#5) | 600 | 350 | 689 | 395 |
 | Caja de música | 300 | 180 | | |
 | Menú, tutorial, desbloqueo e íconos | 900 | 450 | | |
 | Avance: navegador y link de guardar | 300 | 180 | | |
@@ -50,11 +50,16 @@ Total medido al cerrar #4: 3.623 B sin comprimir, 2.144 B zip.
 #5, decisiones del autor: tocar una celda terminada no suena (una nota siempre es un
 acierto nuevo). Las tres ideas "matemáticas" juntas: raíces por quintas (Do Sol Re La
 Mi, 2 columnas cada una), 2 pasos de la escala por fila con vuelta cada 5 filas, y
-afinación justa (1, 9/8, 5/4, 3/2, 5/3) en vez de temperada. Rango Do3–Mi6, porque los
-parlantes de teléfono casi no suenan bajo Do3. #5 quedó +100 / +55 sobre lo estimado,
-por la tabla de afinación justa y los nombres de las ondas.
+afinación justa (1, 9/8, 5/4, 3/2, 5/3) en vez de temperada. #5 quedó +90 / +45 sobre
+lo estimado, por la tabla de afinación justa y los nombres de las ondas.
 
-Total medido con #5: 4.324 B sin comprimir, 2.549 B zip.
+Ajuste del autor tras escuchar en su teléfono: sonaba un poco bajo, y la fila de abajo
+sonaba "a bajo" de timbre. Se subió la ganancia un 50 % y todo una octava (Do4–Mi6,
+262–1.308 Hz). El color dejó de elegir octava y solo elige la onda: con octava, la
+cuadrada llegaba a Mi7. Si falta variedad, la octava puede volver solo para seno y
+triangular.
+
+Total medido con #5: 4.312 B sin comprimir, 2.539 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público

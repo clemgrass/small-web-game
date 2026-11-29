@@ -24,7 +24,7 @@ export const play = (m, w, t = 0) => {
   o.type = WAVES[w]
   o.frequency.value = hz(m)
   // Square and sawtooth sound louder than sine and triangle, so they get less gain.
-  v.gain.setValueAtTime(w & 1 ? .07 : .2, at)
+  v.gain.setValueAtTime(w & 1 ? .1 : .3, at)
   v.gain.exponentialRampToValueAtTime(.001, at + .6)
   o.connect(v)
   v.connect(A.destination)
