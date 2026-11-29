@@ -1,0 +1,26 @@
+// Builds dist/index.html: joins the src modules in ORDER, strips import/export,
+// minifies with terser and inlines the result into src/index.html.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { minify } from 'terser'
+
+// A file must come after every file it uses while loading.
+const ORDER = ['main']
+
+const js = ORDER.map(name => readFileSync(`src/${name}.js`, 'utf8')
+  .replace(/^import\b[\s\S]*?from\s*['"][^'"]+['"];?/gm, '')
+  .replace(/^export /gm, '')).join('\n')
+
+const { code } = await minify(js, {
+  module: true,
+  ecma: 2015,
+  compress: { passes: 3 },
+  format: { comments: false },
+})
+if (code.includes('</script')) throw new Error('minified code contains </script')
+
+const page = readFileSync('src/index.html', 'utf8').trim()
+if (!page.includes('<script></script>')) throw new Error('src/index.html needs <script></script>')
+
+mkdirSync('dist', { recursive: true })
+// A function, not a string: a string replacement would expand `$&` and friends inside the code.
+writeFileSync('dist/index.html', page.replace('<script></script>', () => `<script>${code}</script>`))
