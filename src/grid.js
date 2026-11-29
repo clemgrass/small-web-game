@@ -25,6 +25,8 @@ let R // device pixels per CSS px
 let queued // a frame is already requested
 let start = 0 // a lone pointer that may still be a tap: where it went down
 let beat = 0 // the music box step that is playing, [column, band, notes], or 0
+let timers = [] // the music box steps still to come
+let end // what to do when the drawing is finished
 const pts = new Map() // active pointers: id → [x, y]
 
 // Local names, so the minifier can shorten them (it cannot shorten Math.x).
@@ -37,9 +39,17 @@ export const ink = h => lum(h) > .5 ? '#000' : '#fff'
 
 export const pick = i => color = i
 
-export const show = game => {
+export const show = (game, fin) => {
   g = game
+  end = fin
+  hush()
   fit()
+}
+
+// Stops the music box, so another drawing never plays the last one's song.
+const hush = () => {
+  timers.map(clearTimeout)
+  beat = 0
 }
 
 // Sizes the canvas to the screen and centers the whole drawing above the palette.
@@ -107,10 +117,11 @@ const draw = () => {
 // (3,624 notes). A note rings as long as its shape runs, from 0.6 s up to 2 s. Each
 // row of a band is one voice, so at most five ring together: each gets 0.6 of its
 // loudness, so five dark notes stay under clipping.
-const box = () => {
+export const box = () => {
   const steps = score(g)
   steps.push(0) // a last step that turns the bar off
-  steps.map((step, i) => setTimeout(() => {
+  hush()
+  timers = steps.map((step, i) => setTimeout(() => {
     if (step) step[2].map(([m, w, run, loud]) => play(m, w, 0, loud * .6, max(.6, min(run * BEAT, 2))))
     beat = step
     redraw()
@@ -179,7 +190,10 @@ c.onpointerup = c.onpointercancel = e => {
     const col = i % g.w
     if (r) play(...note(color, up, col))
     else buzz(wrong(color, up, col)[0])
-    if (r && complete(g)) box()
+    if (r && complete(g)) {
+      box()
+      end()
+    }
     redraw()
   }
   start = 0
