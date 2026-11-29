@@ -22,24 +22,40 @@ export const note = (color, up, col) => {
   return [60 + 12 * (step / 5 | 0) + PENTA[step % 5], color % 4]
 }
 
+// How light a 3-digit hex color looks, from 0 (black) to 1 (white).
+export const lum = h => {
+  const n = parseInt(h, 16)
+  return ((n >> 8) * 3 + (n >> 4 & 15) * 6 + (n & 15)) / 150
+}
+
 // The music box score. Like a music box cylinder, where only the pins sound, the most
-// used color is the background and stays silent; every other cell is a pin.
+// used color is the background and stays silent.
 // The drawing is read like text, in bands of five rows: one staff (five lines, five
 // notes, since rows wrap every five). Bands count from the bottom, like the notes, so a
 // short band, if any, is the top one. Bands go top to bottom, each left to right, and a
-// band with no pins is skipped. Returns the steps as [column, band, notes bottom to top].
+// band with no notes is skipped.
+// A shape is one note, not a burst: a note sounds where its color starts in its row and
+// carries how many cells that color runs, so the box can let it ring that long. Darker
+// colors sound louder (1 for black down to 0.4 for white), as they weigh more to the eye.
+// Returns the steps as [column, band, notes bottom to top], a note as
+// [midi, wave, run, loudness].
 export const score = g => {
   const count = Array(16).fill(0)
   g.cells.map(c => count[c]++)
   const bg = count.indexOf(Math.max(...count)) // a tie keeps the lower color
+  const at = (up, col) => g.cells[(g.h - 1 - up) * g.w + col]
   const steps = []
   for (let band = (g.h - 1) / 5 | 0; band >= 0; band--) {
     const row = []
     for (let col = 0; col < g.w; col++) {
       const notes = []
       for (let up = band * 5; up < Math.min(band * 5 + 5, g.h); up++) {
-        const c = g.cells[(g.h - 1 - up) * g.w + col]
-        if (c != bg) notes.push(note(c, up, col))
+        const c = at(up, col)
+        if (c != bg && (!col || at(up, col - 1) != c)) {
+          let run = 1
+          while (col + run < g.w && at(up, col + run) == c) run++
+          notes.push([...note(c, up, col), run, 1 - .6 * lum(g.pal[c])])
+        }
       }
       row.push([col, band, notes])
     }

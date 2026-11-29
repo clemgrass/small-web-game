@@ -6,7 +6,7 @@
 // zoom and pan. The wheel pans and Ctrl + wheel zooms (a trackpad pinch arrives as
 // Ctrl + wheel too).
 import { paint, complete } from './rules.js'
-import { note, wrong, score } from './note.js'
+import { note, wrong, score, lum } from './note.js'
 import { play, buzz } from './sound.js'
 
 const ctx = c.getContext('2d')
@@ -33,10 +33,7 @@ const xy = e => [e.clientX, e.clientY]
 const clamp = (v, lo, hi) => min(max(v, lo), hi)
 
 // Black or white, whichever reads better over a 3-digit hex color.
-export const ink = h => {
-  const n = parseInt(h, 16)
-  return (n >> 8) * 3 + (n >> 4 & 15) * 6 + (n & 15) > 75 ? '#000' : '#fff'
-}
+export const ink = h => lum(h) > .5 ? '#000' : '#fff'
 
 export const pick = i => color = i
 
@@ -103,13 +100,14 @@ const draw = () => {
 // The music box: after a short breath, the finished drawing plays its score (note.js).
 // Each step makes its notes when its turn comes, together with the bar. Making them
 // all at once froze the page for half a second and left Chrome silent on a 64×64
-// (3,624 notes). Each voice gets 1/√n of the volume, so a five-note chord is about as
-// loud as one note.
+// (3,624 notes). A note rings as long as its shape runs, from 0.6 s up to 2 s. Each
+// row of a band is one voice, so at most five ring together: each gets 0.6 of its
+// loudness, so five dark notes stay under clipping.
 const box = () => {
   const steps = score(g)
   steps.push(0) // a last step that turns the bar off
   steps.map((step, i) => setTimeout(() => {
-    if (step) step[2].map(([m, w]) => play(m, w, 0, 1 / Math.sqrt(step[2].length)))
+    if (step) step[2].map(([m, w, run, loud]) => play(m, w, 0, loud * .6, max(.6, min(run * BEAT, 2))))
     beat = step
     redraw()
   }, BEAT * (i + 2) * 1000))
