@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { minify } from 'terser'
 
 // A file must come after every file it uses while loading.
-const ORDER = ['main']
+const ORDER = ['link', 'main']
 
 const js = ORDER.map(name => readFileSync(`src/${name}.js`, 'utf8')
   .replace(/^import\b[\s\S]*?from\s*['"][^'"]+['"];?/gm, '')
