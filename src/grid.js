@@ -7,7 +7,7 @@
 // Ctrl + wheel too).
 import { paint, complete } from './rules.js'
 import { note, wrong, chord } from './note.js'
-import { play } from './sound.js'
+import { play, buzz } from './sound.js'
 
 const ctx = c.getContext('2d')
 const BAR = 44 // palette bar height in CSS px, as in #p b of index.html
@@ -173,7 +173,8 @@ c.onpointerup = c.onpointercancel = e => {
   if (r >= 0) {
     const up = g.h - 1 - (i / g.w | 0)
     const col = i % g.w
-    play(...(r ? note : wrong)(color, up, col))
+    if (r) play(...note(color, up, col))
+    else buzz(wrong(color, up, col)[0])
     if (r && complete(g)) box()
     redraw()
   }

@@ -30,4 +30,10 @@ export const play = (m, w, t = 0, vol = 1) => {
   v.connect(A.destination)
   o.start(at)
   o.stop(at + .6)
+  return o
 }
+
+// The error, made to sound bad: the wrong note m and the right one a semitone below,
+// together (a minor second, the harshest clash), both sawtooth, both sinking a semitone.
+export const buzz = m => [m, m - 1].map(k =>
+  play(k, 3).frequency.exponentialRampToValueAtTime(hz(k) * .94, A.currentTime + .4))

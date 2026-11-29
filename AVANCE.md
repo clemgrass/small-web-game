@@ -69,6 +69,13 @@ cada una a 1/√n del volumen. El autor eligió la barra que ilumina la columna 
 
 Total medido con #6: 4.716 B sin comprimir, 2.755 B zip.
 
+Pedido del autor en #6: que equivocarse suene muy mal. El error pasó a ser `buzz()`: la
+nota equivocada y la correcta juntas (segunda menor), ambas en diente de sierra, bajando
+un semitono en 0,4 s. +116 / +38, más de los ~70 calculados, por el nombre
+`exponentialRampToValueAtTime`.
+
+Total medido con #6 y el error nuevo: 4.832 B sin comprimir, 2.793 B zip.
+
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
   y tareas como issues de GitHub.
