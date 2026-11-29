@@ -5,8 +5,8 @@
 - Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
   Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
 - Hechas con merge: #1 a #6.
-- Tarea en curso: #7 (rama `feat/tutorial`). Probado en el PC; falta que el autor
-  elija el tutorial (A nota ♪, B casita, C subida) y lo pruebe en su teléfono.
+- Tarea en curso: #7 (rama `feat/tutorial`, PR #18). Recorrido de 4 niveles y menú
+  nuevo, probado en el PC; falta que el autor lo pruebe en su teléfono y el merge.
 - Próximo paso concreto: #8, el avance. Guardar `done` en el navegador con el dibujo
   como clave, y el botón de "guardar" que arma el link con `compile(g, true)`.
 
@@ -21,7 +21,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | Grilla con HTML, CSS y arranque (#4) | ~~2.300~~ 2.560 | ~~1.200~~ 1.460 | ~2.735 | ~1.445 |
 | Sonido: nota, síntesis y error (#5) | 600 | 350 | 689 | 395 |
 | Caja de música con barra (#6): bandas, formas, dinámica | ~~300~~ 360 | ~~180~~ 230 | 803 | 412 |
-| Menú, tutorial, desbloqueo e íconos (#7) | ~~900~~ 330 | ~~450~~ 210 | 332 | 202 |
+| Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 656 | 371 |
 | Avance: navegador y link de guardar | 300 | 180 | | |
 | Editor | 1.800 | 900 | | |
 | Niveles: tutorial y avatar compilado | 750 | 600 | | |
@@ -118,6 +118,15 @@ privado. La caja se calla al cambiar de dibujo o al repetir. Bug encontrado: los
 que no es ASCII (`ascii_only`), +12 / −17.
 
 Total medido: 5.551 B sin comprimir, 3.189 B zip.
+
+Pedido del autor en #7: el menú no se entendía y el tutorial podía ser un recorrido.
+Ahora: nota ♪ → subida → casa → corazón (avatar provisional). El menú tiene ♪ y un
+botón principal ancho, verde y pulsando: ▶ siguiente, o ↺ al final. El editor se
+desbloquea al terminar el recorrido o un dibujo de afuera. Bug encontrado al probar:
+un link externo no desbloqueaba, porque `indexOf` daba −1 y el "siguiente" era el
+nivel 0. +324 / +169, contra ~165 estimados: el CSS de los botones pesó ~170 B, no 60.
+
+Total medido: 5.875 B sin comprimir, 3.358 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
