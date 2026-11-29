@@ -17,7 +17,7 @@ Al autor le entretiene que sea extremadamente liviano: es jugar la js13kGames si
 
 ## Cómo se juega
 
-- La grilla muestra un número en cada celda que hay que pintar. El jugador elige un color de la paleta y pinta celdas, con toque, clic o arrastrando.
+- La grilla muestra un número en cada celda que hay que pintar. El jugador elige un color de la paleta y pinta **una celda por toque o clic**. Arrastrar mueve el dibujo. *(Cambiado por el autor al probar la grilla: pintar arrastrando se quitó para que cada celda sea una decisión y una nota.)*
 - **No hay celdas vacías:** todas tienen color y se pinta el dibujo completo, fondo incluido. Como la nota de cada celda depende de su color, su fila y su columna, el fondo no suena como una nota pegada.
 - **El color elegido no resalta sus celdas.** Encontrarlas con la vista es la única dificultad del juego.
 - **Celda correcta:** suena la nota de ese color, el número desaparece y la celda queda bloqueada.

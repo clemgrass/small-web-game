@@ -1,16 +1,15 @@
 // The grid on screen: drawing, painting, and moving around. <canvas id=c> is reached
 // by its id (named access on window).
 //
-// Touch: a tap paints a cell, a drag pans, holding still for HOLD ms then dragging
-// paints along the way, two fingers pinch to zoom and pan.
-// Mouse: a click or a drag paints at once, the wheel pans, Ctrl + wheel zooms
-// (a trackpad pinch arrives as Ctrl + wheel too).
+// Painting is a decision, one cell and one note at a time: a tap or a click paints
+// the cell under it. A drag pans, with a finger or the mouse. Two fingers pinch to
+// zoom and pan. The wheel pans and Ctrl + wheel zooms (a trackpad pinch arrives as
+// Ctrl + wheel too).
 import { paint } from './rules.js'
 
 const ctx = c.getContext('2d')
 const BAR = 44 // palette bar height in CSS px, as in #p b of index.html
-const HOLD = 300 // ms a finger stays still before it starts painting
-const SLOP = 8 // px a finger may wander and still count as still
+const SLOP = 8 // px a pointer may wander and still count as a tap
 
 let g // the game on screen, or null when the link is broken
 let color = 0 // selected palette index
@@ -21,13 +20,11 @@ let W // viewport size in CSS px
 let H
 let R // device pixels per CSS px
 let queued // a frame is already requested
-let brush = 0 // while painting: [last x, last y, last cell]
-let start = 0 // a lone finger not yet a tap, a pan or a hold: where it went down
-let hold // timer that turns a still finger into painting
+let start = 0 // a lone pointer that may still be a tap: where it went down
 const pts = new Map() // active pointers: id → [x, y]
 
 // Local names, so the minifier can shorten them (it cannot shorten Math.x).
-const { min, max, floor, ceil, hypot, exp } = Math
+const { min, max, floor, hypot, exp } = Math
 const xy = e => [e.clientX, e.clientY]
 const clamp = (v, lo, hi) => min(max(v, lo), hi)
 
@@ -107,28 +104,6 @@ const cellAt = (px, py) => {
   return col < 0 || row < 0 || col >= g.w || row >= g.h ? -1 : row * g.w + col
 }
 
-// Paints from the last point to (px, py) in half-cell steps, so a fast drag skips no cell.
-// A cell is painted once each time the pointer enters it.
-const stroke = (px, py) => {
-  const [ax, ay] = brush
-  const n = ceil(hypot(px - ax, py - ay) * 2 / s) || 1
-  for (let k = 1; k <= n; k++) {
-    const i = cellAt(ax + (px - ax) * k / n, ay + (py - ay) * k / n)
-    if (i >= 0 && i != brush[2]) {
-      brush[2] = i
-      paint(g, i, color)
-    }
-  }
-  brush[0] = px
-  brush[1] = py
-  redraw()
-}
-
-const paintFrom = (px, py) => {
-  brush = [px, py, -1]
-  stroke(px, py)
-}
-
 // Midpoint and distance of the two active pointers.
 const pinch = () => {
   const [a, b] = [...pts.values()]
@@ -140,16 +115,8 @@ c.onpointerdown = e => {
   const [px, py] = xy(e)
   c.setPointerCapture(e.pointerId)
   pts.set(e.pointerId, [px, py])
-  clearTimeout(hold)
-  brush = start = 0
-  // A second finger makes it a pinch; other buttons only pan.
-  if (pts.size > 1 || e.button) return
-  if (e.pointerType == 'mouse') return paintFrom(px, py)
-  start = [px, py]
-  hold = setTimeout(() => {
-    start = 0
-    paintFrom(px, py)
-  }, HOLD)
+  // A second finger makes it a pinch; other mouse buttons only pan.
+  start = pts.size == 1 && !e.button && [px, py]
 }
 
 c.onpointermove = e => {
@@ -160,18 +127,14 @@ c.onpointermove = e => {
   const [mx, my, d0] = pts.size == 2 ? pinch() : []
   p[0] = px
   p[1] = py
-  if (brush) return stroke(px, py)
   if (d0) {
     const [nx, ny, d1] = pinch()
     x += nx - mx
     y += ny - my
     return zoom(d1 / d0, nx, ny)
   }
-  // One finger pans. Wandering past SLOP means it was neither a tap nor a hold.
-  if (start && hypot(px - start[0], py - start[1]) > SLOP) {
-    start = 0
-    clearTimeout(hold)
-  }
+  // One pointer pans. Wandering past SLOP means it is no longer a tap.
+  if (start && hypot(px - start[0], py - start[1]) > SLOP) start = 0
   x += px - ox
   y += py - oy
   zoom(1, 0, 0)
@@ -179,10 +142,13 @@ c.onpointermove = e => {
 
 c.onpointerup = c.onpointercancel = e => {
   pts.delete(e.pointerId)
-  clearTimeout(hold)
-  // A finger that went up still and quick was a tap: it paints its cell.
-  if (start) paintFrom(...start)
-  brush = start = 0
+  // A pointer that went up without wandering was a tap: it paints its cell.
+  const i = start ? cellAt(...start) : -1
+  if (i >= 0) {
+    paint(g, i, color)
+    redraw()
+  }
+  start = 0
 }
 
 c.onwheel = e => {
