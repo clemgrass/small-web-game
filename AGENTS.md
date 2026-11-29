@@ -49,6 +49,7 @@ detente y explica sus beneficios, costos y desventajas.
 
 ## Herramientas
 - Node.js: corre el build y los tests con su test runner, sin librerías de test.
+  `.node-version` fija la versión del build en Cloudflare (la que trae su imagen v3).
 - terser 5.51.4: minifica el JS. Es la única dependencia de desarrollo.
 - zip (Info-ZIP): arma el zip que se mide, igual que en la js13k.
 - Cloudflare Pages: publica `dist/` con cada push a `main` y crea un preview por PR.
