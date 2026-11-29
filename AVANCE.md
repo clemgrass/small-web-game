@@ -21,7 +21,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | Grilla con HTML, CSS y arranque (#4) | ~~2.300~~ 2.560 | ~~1.200~~ 1.460 | ~2.735 | ~1.445 |
 | Sonido: nota, síntesis y error (#5) | 600 | 350 | 689 | 395 |
 | Caja de música con barra (#6): bandas, formas, dinámica | ~~300~~ 360 | ~~180~~ 230 | 803 | 412 |
-| Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 656 | 371 |
+| Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 747 | 413 |
 | Avance: navegador y link de guardar | 300 | 180 | | |
 | Editor | 1.800 | 900 | | |
 | Niveles: tutorial y avatar compilado | 750 | 600 | | |
@@ -127,6 +127,12 @@ un link externo no desbloqueaba, porque `indexOf` daba −1 y el "siguiente" era
 nivel 0. +324 / +169, contra ~165 estimados: el CSS de los botones pesó ~170 B, no 60.
 
 Total medido: 5.875 B sin comprimir, 3.358 B zip.
+
+Pedido del autor: al pasar el mouse, los botones parecían texto para copiar. Ahora
+nada es seleccionable (también evita el menú de copiar en un toque largo), el cursor
+es una mano y el botón se aclara con `brightness`. +91 / +42.
+
+Total medido: 5.966 B sin comprimir, 3.400 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
