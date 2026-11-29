@@ -1,9 +1,10 @@
 # Avance
 
 ## Estado
-- Tarea en curso: el piso (rama `chore/piso`).
-- Próximo paso concreto: medir el piso con `npm run size`, crear el repo público
-  y las issues, y abrir el PR del piso.
+- Las tareas son las issues #1 a #11 de GitHub, en orden.
+- Tarea en curso: #1, el piso (rama `chore/piso`, PR abierto).
+- Próximo paso concreto: cuando el autor haga merge del piso, partir con #2 (el link)
+  escribiendo los tests de la forma legible.
 
 ## Peso
 El medido de cada parte es la diferencia del total al agregarla (`npm run size`).
