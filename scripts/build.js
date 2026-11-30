@@ -15,7 +15,15 @@ const js = ORDER.map(name => readFileSync(`src/${name}.js`, 'utf8')
 // which the tests cannot see: they load each module on its own.
 new Script(js)
 
-const { code } = await minify(js, {
+// `let` is two bytes shorter than `const`, 45 times over, and terser cannot make the
+// swap. It changes nothing while no code reassigns a const, which would already throw.
+// The swap must not touch a string or a regex: the build stops if one says "const".
+if (/(['"`/])[^'"`/\n]*\bconst\b[^'"`/\n]*\1/.test(js.replace(/\/\/.*$/gm, ''))) {
+  throw new Error('a string or regex contains "const": the const → let swap would change it')
+}
+const code0 = js.replace(/\bconst\b/g, 'let')
+
+const { code } = await minify(code0, {
   module: true,
   ecma: 2015,
   compress: { passes: 3 },

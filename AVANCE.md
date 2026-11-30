@@ -4,9 +4,9 @@
 - Las tareas son las issues #1 a #11 de GitHub, en orden.
 - Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
   Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
-- Hechas con merge: #1 a #8.
-- Tarea en curso: #9, el editor (rama `feat/editor`). Probado en el PC; falta que el
-  autor lo pruebe en su teléfono (sobre todo el selector de color) y el PR.
+- Hechas con merge: #1 a #9.
+- En curso: la pasada de limpieza (rama `refactor/limpieza`), sin issue propia.
+  Mientras tanto, el autor dibuja su avatar para #10.
 - Próximo paso concreto: #10, el avatar de 32×32: el autor lo dibuja con el editor y
   su link compilado reemplaza al corazón en `LEVELS`.
 
@@ -211,6 +211,16 @@ La ventanita nativa no se puede ver desde la automatización: lo confirma el aut
 +183 / +51.
 
 Total medido: 9.162 B sin comprimir, 4.676 B zip.
+
+Pasada de limpieza (sin cambiar comportamiento): se midieron las ideas una por una en
+un script aparte. Entraron `const` → `let` en el build (−126 / −21, con una protección
+si "const" aparece en un string, template o regex), una sola función `ls()` para el
+almacenamiento (−15 / −4) y el CSS agrupado (−39 / +9; gana el sin comprimir). Se
+descartaron: acortar las propiedades propias (−54, riesgo de romper en silencio), las
+opciones "unsafe" de terser (0) y tres micro-ahorros (~75 B) que empeoraban la lectura.
+Regresión completa en el navegador: recorrido, desbloqueo, editor y avance.
+
+Total medido: 8.982 B sin comprimir, 4.660 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
