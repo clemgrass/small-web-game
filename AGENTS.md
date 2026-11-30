@@ -6,8 +6,10 @@ detente y explica sus beneficios, costos y desventajas.
 
 ## Cómo trabajamos
 - Hablas en español de Chile, tuteando, nunca con voseo. Oraciones cortas, lo importante primero.
-- En inglés: la interfaz, el código, los comentarios, el README y `docs/`.
+- En inglés: la interfaz, el código, los comentarios y `docs/`.
   En español: CONCEPTO.md, AVANCE.md, este archivo, las issues y los PRs.
+- El README va en español (`README.md`), con su traducción en `README.en.md`, enlazadas
+  arriba (`[English]` y `[Español]`). Si cambia uno, se cambia el otro.
 - Las tareas son issues de GitHub y se hacen en orden, una a la vez. Cada una va
   en su rama y su PR, que la cierra con `Closes #N`.
 - Mientras desarrollas, muestras el código que vas escribiendo. Es chico y el autor lo quiere ver.

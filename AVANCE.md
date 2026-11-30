@@ -7,8 +7,12 @@
 - Hechas con merge: #1 a #9.
 - Hechas con merge: #1 a #10 y la limpieza. #11 documentada en la rama `docs/peor-caso`.
 - Con #11 cerrada, la v1 está completa: 9.220 B sin comprimir, 4.836 B zip (36,3 %).
+- #24: el juego se llama **Paintbox** (el repo sigue `small-web-game`). README en español
+  con `README.en.md`, GIF en `docs/media/` y licencia MIT. Al cerrarla: tag `v1.0.0`,
+  Release con el zip y la página https://cgrassdev.itch.io/paintbox (sin el juego
+  embebido: el juego depende del link, así que itch enlaza a la web y ofrece el zip).
 - Próximo paso concreto: lo que el autor decida para después de la v1 (por ejemplo,
-  la galería de dibujos en el README o la página de itch.io).
+  la galería de dibujos en el README).
 
 ## Peso
 El medido de cada parte es la diferencia del total al agregarla (`npm run size`).
