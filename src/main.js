@@ -85,32 +85,35 @@ const share = b => {
   setTimeout(() => b.textContent = '⇩', 1500)
 }
 
-// The system color picker, invisible in the page: some phones only open one that is.
-const picker = document.createElement('input')
-picker.type = 'color'
-document.body.appendChild(picker)
-const recolor = i => {
-  picker.value = long(drawing.pal[i])
-  picker.oninput = () => {
-    drawing.pal[i] = short(picker.value)
-    edited()
-    bar()
-    redraw()
-  }
-  picker.click()
+// The system color picker opens only from a real tap on it: phones ignore a click()
+// from code on a hidden one. So an invisible <input type=color> lies on the selected
+// color (a second tap there opens it) and on + (a tap adds a color). While picking,
+// only the swatch and the grid change: rebuilding the bar would close the picker.
+const well = h => `<input type=color value=${long(h)}>`
+let adding = -1 // the color that + is adding, while its picker is open
+p.oninput = e => {
+  const b = e.target.parentNode
+  const h = drawing.pal[[...p.children].indexOf(b)] = short(e.target.value)
+  b.style.background = '#' + h
+  b.style.color = ink(h)
+  edited()
+  redraw()
 }
+q.oninput = e => {
+  const h = short(e.target.value)
+  if (adding < 0 && drawing.pal.length < 16) adding = drawing.pal.push(h) - 1
+  if (adding >= 0) {
+    drawing.pal[adding] = h
+    edited()
+    sel = adding
+    colors() // only the colors: the tools bar holds the open picker
+  }
+}
+q.onchange = () => adding = -1
 
 // The editor's buttons: add a color, next size, the text box, hear it, play it, share it.
 const EDIT = [
-  ['+', () => {
-    const n = drawing.pal.length
-    if (n < 16) {
-      drawing.pal.push('888')
-      bar()
-      select(n)
-      recolor(n)
-    }
-  }],
+  ['+' + well('888'), () => {}],
   ['▦', () => {
     drawing = resize(drawing, nextSize(drawing.w))
     edited()
@@ -152,12 +155,15 @@ const select = i => {
 // The bar while painting: the colors, then the save button, and the editor once
 // unlocked. In the editor the colors stand alone, and its tools get a bar of their
 // own above them (<div id=q>).
-const bar = () => {
+const colors = () => {
   const g = drawing
   extra = !g || editing ? [] : [['⇩', share]].concat(stored('u') ? [pen] : [])
-  p.innerHTML = g ? g.pal.map((h, i) => `<b style=background:#${h};color:${ink(h)}>${i + 1}</b>`).join('') + buttons(extra) : ''
-  q.innerHTML = editing ? buttons(EDIT) : ''
+  p.innerHTML = g ? g.pal.map((h, i) => `<b style=background:#${h};color:${ink(h)}>${i + 1}${editing ? well(h) : ''}</b>`).join('') + buttons(extra) : ''
   select(sel)
+}
+const bar = () => {
+  q.innerHTML = editing ? buttons(EDIT) : ''
+  colors()
 }
 
 // A link with progress opens as saved; one without picks up what the browser kept. In
@@ -179,16 +185,15 @@ const load = () => {
   if (g && !editing && complete(g)) done()
 }
 
-// The bar: a menu button, a color (in the editor, tapping the selected color again
-// opens the color picker), or a button after the colors. A click, not a pointerdown:
-// the color picker and the share sheet only open from a full click on a phone.
+// The bar: a menu button, a color, or a button after the colors. In the editor a tap on
+// the selected color lands on its color picker instead. A click, not a pointerdown:
+// the share sheet only opens from a full click on a phone.
 p.onclick = e => {
   const i = [...p.children].indexOf(e.target)
   const n = drawing ? drawing.pal.length : 0
   if (i < 0) return
   if (menu) menu[i][1]()
   else if (i >= n) extra[i - n][1](e.target)
-  else if (editing && i == sel) recolor(i)
   else select(i)
 }
 q.onclick = e => {

@@ -177,6 +177,16 @@ final fuera del link. El juego nunca genera `#~` solo, así que no cambia el có
 editor en blanco se comparte como `#~new` (documentado en `docs/link.md` y el README).
 Para #11: revisar si las apps también cortan un `-` o `_` final de un link compilado.
 
+Bug del autor: en el teléfono no se abría el selector de color, ni al tocar dos veces
+un color ni con +. Causa: era un `<input type=color>` escondido al que el código le
+hacía `click()`, y los navegadores de teléfono solo abren el selector con un toque
+real sobre él. El clic simulado de la prueba en el PC no lo mostraba. Arreglo: un
+`<input type=color>` invisible encima del color elegido (el segundo toque cae en él) y
+encima de +. Mientras se elige no se reconstruye la barra que tiene el selector
+abierto: un primer intento lo hacía y perdía el color (atrapado al probar). +265 / +85.
+
+Total medido: 9.086 B sin comprimir, 4.670 B zip.
+
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
   y tareas como issues de GitHub.
