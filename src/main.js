@@ -18,15 +18,11 @@ const LEVELS = [
   'HHP__iOhL8wBEAEQEzERERMRERIRERESARERIAAREgAAASAAAAAAAA',
 ]
 
-// Browser storage can throw (old Safari in private mode): then nothing is kept.
-const store = (k, v) => {
+// Browser storage: ls(k) reads, ls(k, v) keeps. It can throw (old Safari in private
+// mode): then nothing is kept.
+const ls = (k, v) => {
   try {
-    localStorage[k] = v
-  } catch (e) {}
-}
-const stored = k => {
-  try {
-    return localStorage[k]
+    return v == null ? localStorage[k] : localStorage[k] = v
   } catch (e) {}
 }
 
@@ -54,9 +50,9 @@ const pen = ['✎', () => go('~' + key(drawing))]
 const done = () => {
   const i = LEVELS.indexOf(key(drawing))
   const next = LEVELS[i + 1]
-  if (i < 0 || !next) store('u', 1)
+  if (i < 0 || !next) ls('u', 1)
   menu = next
-    ? [['♪', box]].concat(stored('u') ? [pen] : [], [['▶', () => go(next)]])
+    ? [['♪', box]].concat(ls('u') ? [pen] : [], [['▶', () => go(next)]])
     : [['♪', box], ['↺', () => go('')], pen]
   p.innerHTML = buttons(menu)
   p.lastChild.className = 'm'
@@ -66,7 +62,7 @@ const buttons = list => list.map(m => `<a>${m[0]}︎</a>`).join('')
 
 // After each right cell: keep the progress in the browser, keyed by the drawing.
 const right = () => {
-  store(key(drawing), progress(drawing))
+  ls(key(drawing), progress(drawing))
   if (complete(drawing)) done()
 }
 
@@ -154,7 +150,7 @@ const select = i => {
 // own above them (<div id=q>).
 const colors = () => {
   const g = drawing
-  extra = !g || editing ? [] : [['⇩', share]].concat(stored('u') ? [pen] : [])
+  extra = !g || editing ? [] : [['⇩', share]].concat(ls('u') ? [pen] : [])
   p.innerHTML = g ? g.pal.map((h, i) => `<b style=background:#${h};color:${ink(h)}>${i + 1}${editing ? well(h) : ''}</b>`).join('') + buttons(extra) : ''
   select(sel)
 }
@@ -172,7 +168,7 @@ const load = () => {
   const g = drawing = editing ? parse(h.slice(1)) || blank() : parse(h || LEVELS[0])
   if (g) {
     if (editing) g.done = g.cells.map(() => 1)
-    else resume(g, stored(key(g)))
+    else resume(g, ls(key(g)))
     g.painted = g.cells.map((want, i) => g.done[i] ? want : -1)
     sel = editing ? Math.min(sel, g.pal.length - 1) : 0
   }

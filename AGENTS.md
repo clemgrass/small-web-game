@@ -42,7 +42,10 @@ detente y explica sus beneficios, costos y desventajas.
 - `src/*.js` son módulos ES solo para que los tests puedan importarlos. El build quita
   `import`/`export`, concatena los archivos en el orden de `ORDER` en `scripts/build.js`
   y minifica. Por eso los nombres de primer nivel no se pueden repetir entre archivos,
-  y no se usa `export default`.
+  y no se usa `export default`. El build revisa que ningún nombre se repita.
+- El build cambia `const` por `let` antes de minificar (ahorra ~126 B). Por eso ningún
+  string, template ni regex del juego puede contener la palabra `const`: el build se
+  detiene si pasa.
 - El formato del link está en `docs/link.md`. Si cambia, se rompen los links ya compartidos.
 - Anti-metas: resaltar las celdas del color elegido, perder el avance sin aviso y
   mostrar un link cortado como si fuera un dibujo válido.
