@@ -13,9 +13,11 @@ const LEVELS = [
   'DDH_8AAAEQAQERARAA', // a musical note, to learn painting: 4x4.fff000.0011.0010.1110.1100
   'DDH_82wAAQAQAQAQAA', // a rising line, to hear that shape is melody: 4x4.fff36c.0001.0010.0100.1000
   'DDT__DOnRTFKQBEAIgAjBERA', // a house, five colors: 4x4.fffc33a745314a4.0110.0220.0230.4444
-  // The avatar, a provisional 8×8 heart until the author draws one with the editor (#10):
+  // A heart, the first bigger drawing:
   // 8x8.fffe23a12fcc.01100110.13311111.13111112.11111112.01111120.00111200.00012000.00000000
   'HHP__iOhL8wBEAEQEzERERMRERIRERESARERIAAREgAAASAAAAAAAA',
+  // The author's avatar, 16×16 and 16 colors, made in the editor: the end of the path.
+  'PP8BIDVjONRrMXtXMkA1J0QEdIK-YADu95wAAAAABmAAAAAOAABmAA8ADAAAAGYAAAAMwAAAZgAMwwA0AAZoADwwERNBFmETQxEREUEWYTSxERERNIiDSxERERE0iDSxERGqqjSINKqqqlVVNIg0VVVVWZVbiEtZmVmSKZuEu5IikiIid3t3dyIiIid8PDM3ciIiJzPTPTNyIg',
 ]
 
 // Browser storage: ls(k) reads, ls(k, v) keeps. It can throw (old Safari in private

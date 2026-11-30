@@ -43,7 +43,8 @@ Al autor le entretiene que sea extremadamente liviano: es jugar la js13kGames si
   1. **Nota ♪** (4×4, 2 colores): aprender a pintar. Es lo primero que ve quien entra sin un dibujo en el link.
   2. **Subida** (4×4, 2 colores): oír que la forma es la melodía.
   3. **Casa** (4×4, 5 colores): los colores y sus timbres.
-  4. **Avatar del autor:** un 32×32 que se hace **con el editor** y es su primer caso de éxito. Hasta entonces, un corazón de 8×8.
+  4. **Corazón** (8×8, 4 colores): el primer dibujo más grande.
+  5. **Avatar del autor** (16×16, 16 colores): hecho **con el editor**, su primer caso de éxito, y el final del recorrido. *(El autor lo pasó de 32×32 a 16×16, que es la resolución real de su pixel art, y pidió conservar el corazón antes del avatar.)*
 - **El editor queda oculto hasta terminar el recorrido**, como recompensa. El navegador recuerda que ya se desbloqueó. Quien llega con el link de un dibujo lo juega directo, sin tutorial, y al terminarlo también desbloquea el editor, porque ya entendió el juego. *(El autor pidió el desbloqueo al terminar el recorrido; que un dibujo de afuera también sirva lo propuso Claude.)*
 - Al terminar un dibujo, la barra de la paleta pasa a ser el menú: ♪ para repetir la caja de música y un botón principal, más grande y pulsando: ▶ el nivel siguiente (en un dibujo de afuera, empezar el recorrido) o ↺ volver al inicio al final del recorrido.
 - La galería de más dibujos vive **fuera del juego**, como links en el README. Cada dibujo de la galería cuesta cero bytes del presupuesto.
