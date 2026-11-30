@@ -201,6 +201,17 @@ ignora y basta tocar el gris. El selector cambia solo ese color. +33 / +9.
 
 Total medido: 8.979 B sin comprimir, 4.625 B zip.
 
+El autor acepta que en iPhone + no abre solo el selector (se toca el gris). Pedido:
+el selector de un color en el borde derecho se salía de la pantalla, porque el
+navegador lo abre alineado con su input. Ahora, mientras el dedo baja sobre el color
+elegido, su input se estira a toda la barra; el toque cae igual en él y el selector se
+abre desde la izquierda; después vuelve a su cuadrito. Un primer intento lo estiraba
+arriba de la pantalla (el `top:0` del CSS ganaba al `bottom:0`), atrapado al probar.
+La ventanita nativa no se puede ver desde la automatización: lo confirma el autor.
++183 / +51.
+
+Total medido: 9.162 B sin comprimir, 4.676 B zip.
+
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
   y tareas como issues de GitHub.

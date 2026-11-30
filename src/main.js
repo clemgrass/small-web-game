@@ -188,10 +188,18 @@ const load = () => {
 p.onclick = e => {
   const i = [...p.children].indexOf(e.target)
   const n = drawing ? drawing.pal.length : 0
+  // The color picker opened: its input goes back onto its swatch (see onpointerdown).
+  if (e.target.type) setTimeout(() => e.target.style.cssText = '')
   if (i < 0) return
   if (menu) menu[i][1]()
   else if (i >= n) extra[i - n][1](e.target)
   else select(i)
+}
+// The browser opens the color picker beside the input that opens it, so on a swatch at
+// the right edge it would spill off the screen. While the finger is down, the input
+// spans the whole bar: the tap still lands on it, and the picker opens from the left.
+p.onpointerdown = e => {
+  if (e.target.type) e.target.style.cssText = 'position:fixed;left:0;top:auto;bottom:0;width:100%;height:44px'
 }
 q.onclick = e => {
   const i = [...q.children].indexOf(e.target)
