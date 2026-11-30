@@ -10,7 +10,6 @@ import { note, wrong, score, lum } from './note.js'
 import { play, buzz } from './sound.js'
 
 const ctx = c.getContext('2d')
-const BAR = 44 // palette bar height in CSS px, as in #p b of index.html
 const SLOP = 8 // px a pointer may wander and still count as a tap
 const BEAT = .2 // seconds per step of the music box
 
@@ -54,19 +53,21 @@ const hush = () => {
   beat = 0
 }
 
-// Sizes the canvas to the screen and centers the whole drawing above the palette, and
-// below the editor's text box <textarea id=t> when it is open.
+// Sizes the canvas to the screen and centers the whole drawing above the bars (the
+// palette <div id=p> and, in the editor, its tools <div id=q>), and below the editor's
+// text box <textarea id=t> when it is open.
 export const fit = () => {
   const top = t.hidden ? 0 : t.offsetHeight
+  const room = innerHeight - p.offsetHeight - q.offsetHeight - top
   R = devicePixelRatio || 1
   W = innerWidth
   H = innerHeight
   c.width = W * R
   c.height = H * R
   if (g) {
-    s = min(W / g.w, (H - BAR - top) / g.h) * .9
+    s = min(W / g.w, room / g.h) * .9
     x = (W - g.w * s) / 2
-    y = top + (H - BAR - top - g.h * s) / 2
+    y = top + (room - g.h * s) / 2
   }
   redraw()
 }

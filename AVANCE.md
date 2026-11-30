@@ -23,7 +23,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | Caja de música con barra (#6): bandas, formas, dinámica | ~~300~~ 360 | ~~180~~ 230 | 803 | 412 |
 | Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 813 | 439 |
 | Avance: navegador y link de guardar (#8), con `compile()` | ~~300~~ 520 | ~~180~~ 320 | 785 | 348 |
-| Editor (#9), con `decompile()` | ~~1.800~~ 1.250 | ~~900~~ 710 | 1.813 | 763 |
+| Editor (#9), con `decompile()` | ~~1.800~~ 1.250 | ~~900~~ 710 | 2.004 | 811 |
 | Niveles: tutorial y avatar compilado | 750 | 600 | | |
 | **Total** | **~8.150** | **~4.550** | | |
 
@@ -165,6 +165,12 @@ celdas llevan línea de grilla, y la grilla se acomoda bajo la caja de texto.
 `edit.js` con 5 tests. +1.813 / +763: el zip calza; sin comprimir me pasé ~560.
 
 Total medido: 8.630 B sin comprimir, 4.537 B zip.
+
+Pedido del autor: en el editor, las herramientas van en su propia barra sobre la de
+los colores (`<div id=q>`). La grilla ya no resta un alto fijo: mide las barras.
+El CSS de las barras pasó a una clase compartida. +191 / +48.
+
+Total medido: 8.821 B sin comprimir, 4.585 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público

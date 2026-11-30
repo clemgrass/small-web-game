@@ -150,11 +150,13 @@ const select = i => {
 }
 
 // The bar while painting: the colors, then the save button, and the editor once
-// unlocked; in the editor, its own buttons.
+// unlocked. In the editor the colors stand alone, and its tools get a bar of their
+// own above them (<div id=q>).
 const bar = () => {
   const g = drawing
-  extra = !g ? [] : editing ? EDIT : [['⇩', share]].concat(stored('u') ? [pen] : [])
+  extra = !g || editing ? [] : [['⇩', share]].concat(stored('u') ? [pen] : [])
   p.innerHTML = g ? g.pal.map((h, i) => `<b style=background:#${h};color:${ink(h)}>${i + 1}</b>`).join('') + buttons(extra) : ''
+  q.innerHTML = editing ? buttons(EDIT) : ''
   select(sel)
 }
 
@@ -188,6 +190,10 @@ p.onclick = e => {
   else if (i >= n) extra[i - n][1](e.target)
   else if (editing && i == sel) recolor(i)
   else select(i)
+}
+q.onclick = e => {
+  const i = [...q.children].indexOf(e.target)
+  if (i >= 0) EDIT[i][1](e.target)
 }
 onhashchange = load
 onresize = fit
