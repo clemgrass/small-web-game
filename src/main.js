@@ -87,10 +87,10 @@ const share = b => {
 
 // The system color picker opens only from a real tap on it: phones ignore a click()
 // from code on a hidden one. So an invisible <input type=color> lies on the selected
-// color (a second tap there opens it) and on + (a tap adds a color). While picking,
-// only the swatch and the grid change: rebuilding the bar would close the picker.
+// color, and a second tap there opens it. While picking, only the swatch and the grid
+// change: rebuilding the bar would close the picker. Each move in the picker changes
+// that one color (iPhone reports every move as a finished change).
 const well = h => `<input type=color value=${long(h)}>`
-let adding = -1 // the color that + is adding, while its picker is open
 p.oninput = e => {
   const b = e.target.parentNode
   const h = drawing.pal[[...p.children].indexOf(b)] = short(e.target.value)
@@ -99,21 +99,16 @@ p.oninput = e => {
   edited()
   redraw()
 }
-q.oninput = e => {
-  const h = short(e.target.value)
-  if (adding < 0 && drawing.pal.length < 16) adding = drawing.pal.push(h) - 1
-  if (adding >= 0) {
-    drawing.pal[adding] = h
-    edited()
-    sel = adding
-    colors() // only the colors: the tools bar holds the open picker
-  }
-}
-q.onchange = () => adding = -1
-
 // The editor's buttons: add a color, next size, the text box, hear it, play it, share it.
+// + adds a gray at once and selects it: tap it again to pick its color.
 const EDIT = [
-  ['+' + well('888'), () => {}],
+  ['+', () => {
+    if (drawing.pal.length < 16) {
+      sel = drawing.pal.push('888') - 1
+      edited()
+      colors()
+    }
+  }],
   ['▦', () => {
     drawing = resize(drawing, nextSize(drawing.w))
     edited()

@@ -187,6 +187,14 @@ abierto: un primer intento lo hacía y perdía el color (atrapado al probar). +2
 
 Total medido: 9.086 B sin comprimir, 4.670 B zip.
 
+Dos bugs más del autor con + (en iPhone): en el PC, + solo agregaba el color después de
+elegirlo; en iPhone, cada movimiento en el espectro agregaba un color hasta llegar a 16,
+porque Safari avisa "terminado" (`change`) en cada movimiento. Arreglo: + agrega al tiro
+un gris elegido, y su color se cambia tocándolo otra vez, como cualquier otro. Sin
+selector propio en +, desaparece el problema. −140 / −54.
+
+Total medido: 8.946 B sin comprimir, 4.616 B zip.
+
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
   y tareas como issues de GitHub.
