@@ -4,11 +4,11 @@
 - Las tareas son las issues #1 a #11 de GitHub, en orden.
 - Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
   Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
-- Hechas con merge: #1 a #7.
-- Tarea en curso: #8, el avance (rama `feat/avance`). Probado en el PC; falta que el
-  autor pruebe el botón ⇩ en su teléfono (compartir) y el PR.
-- Próximo paso concreto: #9, el editor. Diseñarlo antes de escribir: pintar, tamaño,
-  paleta, las dos formas del link y probar la melodía.
+- Hechas con merge: #1 a #8.
+- Tarea en curso: #9, el editor (rama `feat/editor`). Probado en el PC; falta que el
+  autor lo pruebe en su teléfono (sobre todo el selector de color) y el PR.
+- Próximo paso concreto: #10, el avatar de 32×32: el autor lo dibuja con el editor y
+  su link compilado reemplaza al corazón en `LEVELS`.
 
 ## Peso
 El medido de cada parte es la diferencia del total al agregarla (`npm run size`).
@@ -23,7 +23,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | Caja de música con barra (#6): bandas, formas, dinámica | ~~300~~ 360 | ~~180~~ 230 | 803 | 412 |
 | Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 813 | 439 |
 | Avance: navegador y link de guardar (#8), con `compile()` | ~~300~~ 520 | ~~180~~ 320 | 785 | 348 |
-| Editor | 1.800 | 900 | | |
+| Editor (#9), con `decompile()` | ~~1.800~~ 1.250 | ~~900~~ 710 | 2.004 | 811 |
 | Niveles: tutorial y avatar compilado | 750 | 600 | | |
 | **Total** | **~8.150** | **~4.550** | | |
 
@@ -151,6 +151,66 @@ revisión del build atrapó un `g` repetido entre `main.js` y `grid.js`. +785 / 
 contra ~520 / 320 estimados: `compile()` y el compartir pesaron más de lo calculado.
 
 Total medido: 6.817 B sin comprimir, 3.774 B zip.
+
+#9, el editor: vive en el link `#~` + dibujo (el `~` no existe en las dos formas), así
+que recargar no pierde nada; `#~` solo abre un 8×8 en blanco. Se entra con ✎, en la
+barra al jugar y en el menú final, una vez desbloqueado; al final del recorrido ✎ es el
+botón principal. Un toque pinta y suena su nota, sin acierto ni error. Tocar el color
+elegido abre el selector de color del sistema (redondeado a `#rgb`); + agrega uno; ▦
+recorre 4, 8, 16, 32, 64; ⇄ abre la forma legible, una fila por línea, que se puede
+editar o donde pegar un link compilado; ♪ toca la caja; ▶ lo juega; ⇩ comparte el
+dibujo sin avance. La barra pasó de `pointerdown` a `click`: el selector de color y
+compartir solo abren desde un click completo en el teléfono. En el editor todas las
+celdas llevan línea de grilla, y la grilla se acomoda bajo la caja de texto.
+`edit.js` con 5 tests. +1.813 / +763: el zip calza; sin comprimir me pasé ~560.
+
+Total medido: 8.630 B sin comprimir, 4.537 B zip.
+
+Pedido del autor: en el editor, las herramientas van en su propia barra sobre la de
+los colores (`<div id=q>`). La grilla ya no resta un alto fijo: mide las barras.
+El CSS de las barras pasó a una clase compartida. +191 / +48.
+
+Total medido: 8.821 B sin comprimir, 4.585 B zip.
+
+El autor no pudo abrir el editor con un link `…/#~`: la app donde lo tocó dejó el `~`
+final fuera del link. El juego nunca genera `#~` solo, así que no cambia el código: el
+editor en blanco se comparte como `#~new` (documentado en `docs/link.md` y el README).
+Para #11: revisar si las apps también cortan un `-` o `_` final de un link compilado.
+
+Bug del autor: en el teléfono no se abría el selector de color, ni al tocar dos veces
+un color ni con +. Causa: era un `<input type=color>` escondido al que el código le
+hacía `click()`, y los navegadores de teléfono solo abren el selector con un toque
+real sobre él. El clic simulado de la prueba en el PC no lo mostraba. Arreglo: un
+`<input type=color>` invisible encima del color elegido (el segundo toque cae en él) y
+encima de +. Mientras se elige no se reconstruye la barra que tiene el selector
+abierto: un primer intento lo hacía y perdía el color (atrapado al probar). +265 / +85.
+
+Total medido: 9.086 B sin comprimir, 4.670 B zip.
+
+Dos bugs más del autor con + (en iPhone): en el PC, + solo agregaba el color después de
+elegirlo; en iPhone, cada movimiento en el espectro agregaba un color hasta llegar a 16,
+porque Safari avisa "terminado" (`change`) en cada movimiento. Arreglo: + agrega al tiro
+un gris elegido, y su color se cambia tocándolo otra vez, como cualquier otro. Sin
+selector propio en +, desaparece el problema. −140 / −54.
+
+Total medido: 8.946 B sin comprimir, 4.616 B zip.
+
+Pedido del autor: en el PC, + debe mostrar el cuadrito y abrir su selector. Ahora +
+agrega el gris y le hace `click()` a su selector: en el PC se abre; en iPhone se
+ignora y basta tocar el gris. El selector cambia solo ese color. +33 / +9.
+
+Total medido: 8.979 B sin comprimir, 4.625 B zip.
+
+El autor acepta que en iPhone + no abre solo el selector (se toca el gris). Pedido:
+el selector de un color en el borde derecho se salía de la pantalla, porque el
+navegador lo abre alineado con su input. Ahora, mientras el dedo baja sobre el color
+elegido, su input se estira a toda la barra; el toque cae igual en él y el selector se
+abre desde la izquierda; después vuelve a su cuadrito. Un primer intento lo estiraba
+arriba de la pantalla (el `top:0` del CSS ganaba al `bottom:0`), atrapado al probar.
+La ventanita nativa no se puede ver desde la automatización: lo confirma el autor.
++183 / +51.
+
+Total medido: 9.162 B sin comprimir, 4.676 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
