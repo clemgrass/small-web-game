@@ -26,7 +26,7 @@ let queued // a frame is already requested
 let start = 0 // a lone pointer that may still be a tap: where it went down
 let beat = 0 // the music box step that is playing, [column, band, notes], or 0
 let timers = [] // the music box steps still to come
-let end // what to do when the drawing is finished
+let end // what to do after each right cell (main.js saves, and opens the menu at the end)
 const pts = new Map() // active pointers: id → [x, y]
 
 // Local names, so the minifier can shorten them (it cannot shorten Math.x).
@@ -190,8 +190,8 @@ c.onpointerup = c.onpointercancel = e => {
     const col = i % g.w
     if (r) play(...note(color, up, col))
     else buzz(wrong(color, up, col)[0])
-    if (r && complete(g)) {
-      box()
+    if (r) {
+      if (complete(g)) box()
       end()
     }
     redraw()
