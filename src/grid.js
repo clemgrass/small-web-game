@@ -27,6 +27,7 @@ let start = 0 // a lone pointer that may still be a tap: where it went down
 let beat = 0 // the music box step that is playing, [column, band, notes], or 0
 let timers = [] // the music box steps still to come
 let end // what to do after each right cell (main.js saves, and opens the menu at the end)
+let edit // the editor is open: painting has no right or wrong
 const pts = new Map() // active pointers: id → [x, y]
 
 // Local names, so the minifier can shorten them (it cannot shorten Math.x).
@@ -39,9 +40,10 @@ export const ink = h => lum(h) > .5 ? '#000' : '#fff'
 
 export const pick = i => color = i
 
-export const show = (game, fin) => {
+export const show = (game, fin, editing) => {
   g = game
   end = fin
+  edit = editing
   hush()
   fit()
 }
@@ -52,22 +54,24 @@ const hush = () => {
   beat = 0
 }
 
-// Sizes the canvas to the screen and centers the whole drawing above the palette.
+// Sizes the canvas to the screen and centers the whole drawing above the palette, and
+// below the editor's text box <textarea id=t> when it is open.
 export const fit = () => {
+  const top = t.hidden ? 0 : t.offsetHeight
   R = devicePixelRatio || 1
   W = innerWidth
   H = innerHeight
   c.width = W * R
   c.height = H * R
   if (g) {
-    s = min(W / g.w, (H - BAR) / g.h) * .9
+    s = min(W / g.w, (H - BAR - top) / g.h) * .9
     x = (W - g.w * s) / 2
-    y = (H - BAR - g.h * s) / 2
+    y = top + (H - BAR - top - g.h * s) / 2
   }
   redraw()
 }
 
-const redraw = () => queued || (queued = requestAnimationFrame(draw))
+export const redraw = () => queued || (queued = requestAnimationFrame(draw))
 
 const draw = () => {
   queued = 0
@@ -88,7 +92,8 @@ const draw = () => {
     const p = g.painted[i]
     const open = !g.done[i]
     // Open cells keep a 1 px gap, the grid line; done cells join into clean pixel art.
-    const gap = open && s > 6
+    // The editor keeps every grid line: there all cells are done, yet you aim at them.
+    const gap = (open || edit) && s > 6
     if (px > -s && px < W && py > -s && py < H) {
       ctx.fillStyle = p < 0 ? '#fff' : '#' + g.pal[p]
       ctx.fillRect(px, py, s - gap, s - gap)
@@ -182,16 +187,17 @@ c.onpointermove = e => {
 c.onpointerup = c.onpointercancel = e => {
   pts.delete(e.pointerId)
   // A pointer that went up without wandering was a tap: it paints its cell and sounds.
-  // A done cell stays silent, so a note always means a new right cell.
+  // A done cell stays silent, so a note always means a new right cell. In the editor
+  // there is no right or wrong: the cell takes the color and plays its note.
   const i = start ? cellAt(...start) : -1
-  const r = i < 0 ? -1 : paint(g, i, color)
+  const r = i < 0 ? -1 : edit ? (g.cells[i] = g.painted[i] = color, 1) : paint(g, i, color)
   if (r >= 0) {
     const up = g.h - 1 - (i / g.w | 0)
     const col = i % g.w
     if (r) play(...note(color, up, col))
     else buzz(wrong(color, up, col)[0])
     if (r) {
-      if (complete(g)) box()
+      if (!edit && complete(g)) box()
       end()
     }
     redraw()

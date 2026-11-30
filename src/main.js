@@ -1,9 +1,11 @@
 // Entry point, last in ORDER (scripts/build.js): reads the drawing from the link and
-// runs the bar. <div id=p> is the bar, reached by its id.
-import { parse } from './link.js'
+// runs the bar and the editor. <div id=p> is the bar and <textarea id=t> the editor's
+// text box, both reached by their ids.
+import { parse, compile, decompile } from './link.js'
 import { complete } from './rules.js'
 import { key, progress, resume } from './save.js'
-import { show, fit, pick, ink, box } from './grid.js'
+import { blank, nextSize, resize, long, short } from './edit.js'
+import { show, fit, pick, ink, box, redraw } from './grid.js'
 
 // The levels inside the game are links too (CONCEPTO.md): a short path, each one
 // teaching a bit more. A visitor without a link starts at the first.
@@ -28,32 +30,39 @@ const stored = k => {
   } catch (e) {}
 }
 
-let drawing // the drawing being played
+let drawing // the drawing being played or edited
+let editing // the editor is open: its link is #~ plus the drawing
+let sel = 0 // the selected color
+let menu = 0 // the menu's buttons once the drawing is done, or 0
+let extra = [] // the buttons after the colors
 
-// Opens a drawing by its link. It loads at once too: setting the hash it already has
-// fires no hashchange.
+// Opens a link. It loads at once too: setting the hash it already has fires no hashchange.
 const go = link => {
   location.hash = link
   load()
 }
 
-// The bar is the palette while painting and the menu once the drawing is done: hear
-// the music box again, and the main button, wider and pulsing: the next level while
-// there is one (a friend's link starts the path), or back to the start at the end.
-// U+FE0E asks for the text glyph, not an emoji.
-let menu = 0
+// The editor button, shown once the editor is unlocked: it opens the current drawing.
+const pen = ['✎', () => go('~' + key(drawing))]
 
-// Finishing the last level, or any drawing from outside the path (a friend's link),
-// unlocks the editor (#9), and the browser remembers it. The level is found by its
-// drawing, not by the link, which changes once it carries progress.
+// The menu once the drawing is done: hear the music box again, and the main button,
+// wider and pulsing: the next level while there is one (a friend's link starts the
+// path), or the editor at the end. U+FE0E asks for the text glyph, not an emoji.
+// Finishing the last level, or any drawing from outside the path, unlocks the editor,
+// and the browser remembers it. The level is found by its drawing, not by the link,
+// which changes once it carries progress.
 const done = () => {
   const i = LEVELS.indexOf(key(drawing))
   const next = LEVELS[i + 1]
   if (i < 0 || !next) store('u', 1)
-  menu = [['♪', box], next ? ['▶', () => go(next)] : ['↺', () => go('')]]
-  p.innerHTML = menu.map(m => `<a>${m[0]}︎</a>`).join('')
+  menu = next
+    ? [['♪', box]].concat(stored('u') ? [pen] : [], [['▶', () => go(next)]])
+    : [['♪', box], ['↺', () => go('')], pen]
+  p.innerHTML = buttons(menu)
   p.lastChild.className = 'm'
 }
+
+const buttons = list => list.map(m => `<a>${m[0]}︎</a>`).join('')
 
 // After each right cell: keep the progress in the browser, keyed by the drawing.
 const right = () => {
@@ -61,38 +70,124 @@ const right = () => {
   if (complete(drawing)) done()
 }
 
-// The save link: the drawing plus its progress. It goes to the address bar without a
-// reload, then to the share sheet on a phone, or to the clipboard elsewhere; ✓ says so.
+// After each change in the editor: the link keeps the drawing, so nothing is lost.
+const edited = () => history.replaceState(0, '', '#~' + key(drawing))
+
+// The save link goes to the address bar without a reload, then to the share sheet on a
+// phone, or to the clipboard elsewhere; ✓ says so. While playing it carries the
+// progress; from the editor it is the drawing alone, ready for someone to play.
 const share = b => {
-  const link = location.href.split('#')[0] + '#' + key(drawing) + progress(drawing)
-  history.replaceState(0, '', link)
+  const link = location.href.split('#')[0] + '#' + key(drawing) + (editing ? '' : progress(drawing))
+  if (!editing) history.replaceState(0, '', link)
   if (navigator.share) navigator.share({ url: link }).catch(() => {})
   else if (navigator.clipboard) navigator.clipboard.writeText(link)
   b.textContent = '✓'
   setTimeout(() => b.textContent = '⇩', 1500)
 }
 
+// The system color picker, invisible in the page: some phones only open one that is.
+const picker = document.createElement('input')
+picker.type = 'color'
+document.body.appendChild(picker)
+const recolor = i => {
+  picker.value = long(drawing.pal[i])
+  picker.oninput = () => {
+    drawing.pal[i] = short(picker.value)
+    edited()
+    bar()
+    redraw()
+  }
+  picker.click()
+}
+
+// The editor's buttons: add a color, next size, the text box, hear it, play it, share it.
+const EDIT = [
+  ['+', () => {
+    const n = drawing.pal.length
+    if (n < 16) {
+      drawing.pal.push('888')
+      bar()
+      select(n)
+      recolor(n)
+    }
+  }],
+  ['▦', () => {
+    drawing = resize(drawing, nextSize(drawing.w))
+    edited()
+    load()
+  }],
+  ['⇄', () => {
+    t.hidden = !t.hidden
+    t.value = lines(drawing)
+    fit()
+  }],
+  ['♪', box],
+  ['▶', () => go(key(drawing))],
+  ['⇩', share],
+]
+
+// The text box shows the readable link, one row of the drawing per line, so the text
+// looks like the grid; spaces and line breaks are ignored. Typing a valid one redraws
+// the drawing; a pasted compiled link, or a whole address, turns readable. Pink means
+// not valid yet.
+const lines = g => decompile(g).replace(/\./g, '.\n')
+t.oninput = () => {
+  const s = t.value.replace(/\s/g, '').split('#').pop().replace('~', '')
+  const g = parse(s)
+  t.style.background = g ? '' : '#fcc'
+  if (g) {
+    if (s.indexOf('.') < 0) t.value = lines(g)
+    drawing = g
+    edited()
+    load()
+  }
+}
+
 // Picking a color only marks its swatch: its cells are never highlighted.
 const select = i => {
-  pick(i)
+  pick(sel = i)
   ;[...p.children].map((b, k) => b.className = k == i ? 's' : '')
 }
 
-// A link with progress opens as saved; one without picks up what the browser kept.
-const load = () => {
-  const g = drawing = parse(location.hash.slice(1) || LEVELS[0])
-  if (g) g.painted = resume(g, stored(key(g))).cells.map((want, i) => g.done[i] ? want : -1)
-  menu = 0
-  p.innerHTML = g ? g.pal.map((h, i) => `<b style=background:#${h};color:${ink(h)}>${i + 1}</b>`).join('') + '<a>⇩</a>' : ''
-  select(0)
-  show(g, right)
-  if (g && complete(g)) done()
+// The bar while painting: the colors, then the save button, and the editor once
+// unlocked; in the editor, its own buttons.
+const bar = () => {
+  const g = drawing
+  extra = !g ? [] : editing ? EDIT : [['⇩', share]].concat(stored('u') ? [pen] : [])
+  p.innerHTML = g ? g.pal.map((h, i) => `<b style=background:#${h};color:${ink(h)}>${i + 1}</b>`).join('') + buttons(extra) : ''
+  select(sel)
 }
 
-// The bar: a color, the save button after the colors, or a menu button.
-p.onpointerdown = e => {
+// A link with progress opens as saved; one without picks up what the browser kept. In
+// the editor every cell is done, so the drawing shows as finished pixel art.
+const load = () => {
+  const h = location.hash.slice(1)
+  editing = h[0] == '~'
+  t.hidden = t.hidden || !editing
+  const g = drawing = editing ? parse(h.slice(1)) || blank() : parse(h || LEVELS[0])
+  if (g) {
+    if (editing) g.done = g.cells.map(() => 1)
+    else resume(g, stored(key(g)))
+    g.painted = g.cells.map((want, i) => g.done[i] ? want : -1)
+    sel = editing ? Math.min(sel, g.pal.length - 1) : 0
+  }
+  menu = 0
+  bar()
+  show(g, editing ? edited : right, editing)
+  if (g && !editing && complete(g)) done()
+}
+
+// The bar: a menu button, a color (in the editor, tapping the selected color again
+// opens the color picker), or a button after the colors. A click, not a pointerdown:
+// the color picker and the share sheet only open from a full click on a phone.
+p.onclick = e => {
   const i = [...p.children].indexOf(e.target)
-  if (i >= 0) menu ? menu[i][1]() : i < drawing.pal.length ? select(i) : share(e.target)
+  const n = drawing ? drawing.pal.length : 0
+  if (i < 0) return
+  if (menu) menu[i][1]()
+  else if (i >= n) extra[i - n][1](e.target)
+  else if (editing && i == sel) recolor(i)
+  else select(i)
 }
 onhashchange = load
 onresize = fit
