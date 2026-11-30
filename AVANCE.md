@@ -5,9 +5,10 @@
 - Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
   Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
 - Hechas con merge: #1 a #9.
-- Limpieza: PR #21 abierto. #10, el avatar: rama `feat/avatar`, sale de la limpieza.
-- Próximo paso concreto: #11, preparar el link del peor caso (64×64, 16 colores, con
-  avance) para que el autor lo pruebe en sus apps, incluido un final en `-` o `_`.
+- Hechas con merge: #1 a #10 y la limpieza. #11 documentada en la rama `docs/peor-caso`.
+- Con #11 cerrada, la v1 está completa: 9.220 B sin comprimir, 4.836 B zip (36,3 %).
+- Próximo paso concreto: lo que el autor decida para después de la v1 (por ejemplo,
+  la galería de dibujos en el README o la página de itch.io).
 
 ## Peso
 El medido de cada parte es la diferencia del total al agregarla (`npm run size`).
@@ -237,6 +238,16 @@ Pedido del autor: ✎ en el menú de un dibujo terminado abre un editor en blanc
 modificarlo. +29 / +10.
 
 Total medido: 9.220 B sin comprimir, 4.836 B zip.
+
+#11, prueba a mano del autor. El peor caso (64×64, 16 colores, con avance: 3.449
+caracteres) llega entero en Chrome y por WhatsApp a Safari: no hay que bajar el límite
+de la grilla. La forma legible y un link que termina en `-` también llegan enteros.
+Un link que termina en `_` llega como "Broken link": quien convierte el texto en link
+(GitHub Flavored Markdown y las apps que lo siguen) deja afuera la puntuación final
+`. , : * _ ~` (por eso antes se perdió el `~`). Un link de guardar termina en `_`
+cuando sus últimas 6 celdas están hechas. Se propuso un bit de relleno al final (~20
+B, cambia el formato); el autor eligió dejarlo como está y documentarlo en
+`docs/link.md`. El peor caso terminado sonó entero: 1.380 notas en 2 min 46 s.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público

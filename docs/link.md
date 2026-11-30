@@ -64,6 +64,20 @@ The decompiler writes one row per dot-separated group.
 after `~` that is not a drawing opens a blank 8×8: share `#~new`. A link should not end
 in `~` alone: some apps leave a trailing symbol out of the link they make.
 
+## Sharing links
+
+Tested by hand in Chrome and through WhatsApp into Safari: the worst-case link, 3,449
+characters plus the domain, arrives whole. Readable links and links ending in `-`
+arrive whole too.
+
+A link that ends in `_` may not. Many apps that turn text into links follow GitHub
+Flavored Markdown, which leaves trailing punctuation out of a link: `.`, `,`, `:`, `*`,
+`_` and `~`. The game then shows "Broken link", never a cut drawing. A save link ends
+in `_` when its last six cells are done, so it happens near the end of a drawing. The
+progress is still kept in the browser, and one more right cell changes the ending.
+The format was left as is on purpose (a spare zero bit at the end would avoid it, but
+would break the links already shared).
+
 ## Worst case
 
 | Grid, colors | Drawing | + progress | Total | Readable |
