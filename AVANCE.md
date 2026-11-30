@@ -5,10 +5,9 @@
 - Publicado en https://paintbox.pages.dev (Cloudflare Pages, proyecto `paintbox`).
   Cada rama tiene su preview en `<rama>.paintbox.pages.dev`.
 - Hechas con merge: #1 a #9.
-- En curso: la pasada de limpieza (rama `refactor/limpieza`), sin issue propia.
-  Mientras tanto, el autor dibuja su avatar para #10.
-- Próximo paso concreto: #10, el avatar de 32×32: el autor lo dibuja con el editor y
-  su link compilado reemplaza al corazón en `LEVELS`.
+- Limpieza: PR #21 abierto. #10, el avatar: rama `feat/avatar`, sale de la limpieza.
+- Próximo paso concreto: #11, preparar el link del peor caso (64×64, 16 colores, con
+  avance) para que el autor lo pruebe en sus apps, incluido un final en `-` o `_`.
 
 ## Peso
 El medido de cada parte es la diferencia del total al agregarla (`npm run size`).
@@ -24,7 +23,7 @@ El medido de cada parte es la diferencia del total al agregarla (`npm run size`)
 | Menú, recorrido de niveles, desbloqueo e íconos (#7) | ~~900~~ 495 | ~~450~~ 375 | 813 | 439 |
 | Avance: navegador y link de guardar (#8), con `compile()` | ~~300~~ 520 | ~~180~~ 320 | 785 | 348 |
 | Editor (#9), con `decompile()` | ~~1.800~~ 1.250 | ~~900~~ 710 | 2.004 | 811 |
-| Niveles: tutorial y avatar compilado | 750 | 600 | | |
+| Avatar 16×16 como quinto nivel (#10) | ~~750~~ 210 | ~~600~~ 170 | 209 | 166 |
 | **Total** | **~8.150** | **~4.550** | | |
 
 El zip total comprime mejor que la suma de las partes. Los encabezados del zip
@@ -221,6 +220,23 @@ opciones "unsafe" de terser (0) y tres micro-ahorros (~75 B) que empeoraban la l
 Regresión completa en el navegador: recorrido, desbloqueo, editor y avance.
 
 Total medido: 8.982 B sin comprimir, 4.660 B zip.
+
+#10, el avatar: el autor dejó su avatar de 512×512, que en realidad es pixel art de
+16×16 (bloques de 32 px, cada uno de un solo color). Un script aparte, sin librerías,
+leyó el centro de cada bloque: 20 colores, y el formato admite 16. Se juntaron 4 a
+mano, porque la regla automática borraba los ojos y la estrella blanca: be8→be6,
+7c4→8d4, 9d5→8d4, 463→573. La forma legible se escribió en el ⇄ del editor en
+producción y el link salió de ahí (206 caracteres, igual al de Node). El autor pidió
+conservar el corazón: el avatar es el quinto nivel y su final desbloquea el editor.
+La imagen se borró de la carpeta, no se subió a git. +209 / +166.
+
+Total medido: 9.191 B sin comprimir, 4.826 B zip.
+
+Pedido del autor: ✎ en el menú de un dibujo terminado abre un editor en blanco
+(`#~new`). El ✎ de la barra mientras se juega sigue abriendo ese dibujo para
+modificarlo. +29 / +10.
+
+Total medido: 9.220 B sin comprimir, 4.836 B zip.
 
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
