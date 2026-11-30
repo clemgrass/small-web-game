@@ -195,6 +195,12 @@ selector propio en +, desaparece el problema. −140 / −54.
 
 Total medido: 8.946 B sin comprimir, 4.616 B zip.
 
+Pedido del autor: en el PC, + debe mostrar el cuadrito y abrir su selector. Ahora +
+agrega el gris y le hace `click()` a su selector: en el PC se abre; en iPhone se
+ignora y basta tocar el gris. El selector cambia solo ese color. +33 / +9.
+
+Total medido: 8.979 B sin comprimir, 4.625 B zip.
+
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
   y tareas como issues de GitHub.

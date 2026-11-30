@@ -100,13 +100,15 @@ p.oninput = e => {
   redraw()
 }
 // The editor's buttons: add a color, next size, the text box, hear it, play it, share it.
-// + adds a gray at once and selects it: tap it again to pick its color.
+// + adds a gray at once, selects it, and opens its color picker where the browser
+// allows it from code (desktop); elsewhere a tap on the new gray opens it.
 const EDIT = [
   ['+', () => {
     if (drawing.pal.length < 16) {
       sel = drawing.pal.push('888') - 1
       edited()
       colors()
+      p.children[sel].lastChild.click()
     }
   }],
   ['▦', () => {
