@@ -58,6 +58,12 @@ from 1 to 16 colors, there are exactly W × H cells, and every cell is lower tha
 
 The decompiler writes one row per dot-separated group.
 
+## Editor links
+
+`#~` followed by a drawing, in either form, opens that drawing in the editor. Anything
+after `~` that is not a drawing opens a blank 8×8: share `#~new`. A link should not end
+in `~` alone: some apps leave a trailing symbol out of the link they make.
+
 ## Worst case
 
 | Grid, colors | Drawing | + progress | Total | Readable |

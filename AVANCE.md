@@ -172,6 +172,11 @@ El CSS de las barras pasó a una clase compartida. +191 / +48.
 
 Total medido: 8.821 B sin comprimir, 4.585 B zip.
 
+El autor no pudo abrir el editor con un link `…/#~`: la app donde lo tocó dejó el `~`
+final fuera del link. El juego nunca genera `#~` solo, así que no cambia el código: el
+editor en blanco se comparte como `#~new` (documentado en `docs/link.md` y el README).
+Para #11: revisar si las apps también cortan un `-` o `_` final de un link compilado.
+
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
   y tareas como issues de GitHub.
