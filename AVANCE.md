@@ -232,6 +232,12 @@ La imagen se borró de la carpeta, no se subió a git. +209 / +166.
 
 Total medido: 9.191 B sin comprimir, 4.826 B zip.
 
+Pedido del autor: ✎ en el menú de un dibujo terminado abre un editor en blanco
+(`#~new`). El ✎ de la barra mientras se juega sigue abriendo ese dibujo para
+modificarlo. +29 / +10.
+
+Total medido: 9.220 B sin comprimir, 4.836 B zip.
+
 ## Hecho
 - 2026-11-29: concepto cerrado. Se aprueba el piso: Cloudflare Pages, repo público
   y tareas como issues de GitHub.

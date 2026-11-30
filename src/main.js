@@ -40,8 +40,11 @@ const go = link => {
   load()
 }
 
-// The editor button, shown once the editor is unlocked: it opens the current drawing.
+// The editor buttons, shown once the editor is unlocked. While playing, ✎ opens the
+// drawing being played, to change it; in the menu of a finished drawing, it opens a
+// blank one, to start your own.
 const pen = ['✎', () => go('~' + key(drawing))]
+const fresh = ['✎', () => go('~new')]
 
 // The menu once the drawing is done: hear the music box again, and the main button,
 // wider and pulsing: the next level while there is one (a friend's link starts the
@@ -54,8 +57,8 @@ const done = () => {
   const next = LEVELS[i + 1]
   if (i < 0 || !next) ls('u', 1)
   menu = next
-    ? [['♪', box]].concat(ls('u') ? [pen] : [], [['▶', () => go(next)]])
-    : [['♪', box], ['↺', () => go('')], pen]
+    ? [['♪', box]].concat(ls('u') ? [fresh] : [], [['▶', () => go(next)]])
+    : [['♪', box], ['↺', () => go('')], fresh]
   p.innerHTML = buttons(menu)
   p.lastChild.className = 'm'
 }
